@@ -121,14 +121,8 @@
 
   @media (hover: hover) and (pointer: fine) {
     body.velora-cursor-active,
-    body.velora-cursor-active a,
-    body.velora-cursor-active button,
-    body.velora-cursor-active [data-cursor],
-    body.velora-cursor-active [data-cursor-hover],
-    body.velora-cursor-active input,
-    body.velora-cursor-active select,
-    body.velora-cursor-active textarea {
-      cursor: none;
+    body.velora-cursor-active * {
+      cursor: none !important;
     }
   }
 }
