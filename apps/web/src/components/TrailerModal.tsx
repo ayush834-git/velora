@@ -46,11 +46,14 @@ export default function TrailerModal({ videoKey, onClose }: Props) {
               />
             </div>
             <button
-              className="absolute top-4 right-4 text-[#F5F0E8]/70 hover:text-[#F5F0E8] text-3xl font-thin transition-colors"
+              type="button"
+              className="w-11 h-11 rounded-full bg-[#F5F0E8]/12 hover:bg-[#F5F0E8]/24 border border-[#F5F0E8]/20 absolute top-5 right-5 text-[#F5F0E8] flex items-center justify-center transition-colors"
               onClick={onClose}
               aria-label="Close trailer modal"
             >
-              x
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
             </button>
           </motion.div>
         </>

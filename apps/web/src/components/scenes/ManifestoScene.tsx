@@ -13,31 +13,21 @@ const STATS = [
 export default function ManifestoScene() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-15%" });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.05 });
 
   useLayoutEffect(() => {
     if (!headlineRef.current) return;
     const ctx = gsap.context(() => {
       gsap.from(".manifesto-word", {
-        y: 70,
+        y: 44,
         opacity: 0,
-        duration: 1.0,
-        stagger: 0.1,
+        duration: 0.85,
+        stagger: 0.08,
         ease: "power3.out",
         scrollTrigger: {
           trigger: headlineRef.current,
-          start: "top 82%",
+          start: "top 85%",
         },
-      });
-      gsap.to(headlineRef.current, {
-        x: 200,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        }
       });
     });
     return () => ctx.revert();
@@ -46,14 +36,14 @@ export default function ManifestoScene() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 md:py-36 px-6 md:px-12 lg:px-16 overflow-hidden"
+      className="relative py-20 md:py-28 px-6 md:px-12 lg:px-16 overflow-hidden"
     >
       {/* Decorative giant V */}
       <div
-        aria-hidden
+        aria-hidden="true"
         className="pointer-events-none select-none absolute -right-8 top-0
           font-display font-extralight leading-none text-ink/[0.03]"
-        style={{ fontSize: "30vw" }}
+        style={{ fontSize: "28vw" }}
       >
         V
       </div>
@@ -63,27 +53,22 @@ export default function ManifestoScene() {
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="block text-[13px] tracking-[0.42em] uppercase text-golden-warm mb-10 md:mb-14"
+          className="velora-eyebrow mb-8 md:mb-10"
         >
           The Philosophy
         </motion.span>
 
         <h2
           ref={headlineRef}
-          className="font-display font-extralight text-ink whitespace-nowrap flex"
+          className="font-display font-light text-ink flex flex-wrap gap-x-[0.22em] gap-y-1"
           style={{
-            fontSize: "clamp(3rem, 8.5vw, 8.5rem)",
+            fontSize: "clamp(2.25rem, 4.8vw, 4.5rem)",
             letterSpacing: "-0.02em",
-            lineHeight: 1.0,
-            willChange: "transform",
+            lineHeight: 1.06,
           }}
         >
           {["Every", "film", "is", "a"].map((word, i) => (
-            <span
-              key={i}
-              className="manifesto-word inline-block"
-              style={{ marginRight: "0.22em" }}
-            >
+            <span key={i} className="manifesto-word inline-block">
               {word}
             </span>
           ))}
@@ -98,9 +83,8 @@ export default function ManifestoScene() {
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.62 }}
-          className="mt-8 md:mt-10 max-w-xl text-ink-soft leading-[2.0]"
-          style={{ fontSize: "clamp(1.05rem, 1.4vw, 1.25rem)" }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          className="mt-7 md:mt-9 max-w-xl text-ink-soft leading-[1.7] text-base md:text-lg"
         >
           Velora reads the moment, not just your mood. The right film is rarely the
           most popular — it is the one that finds you exactly where you are today.
@@ -109,8 +93,8 @@ export default function ManifestoScene() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.84 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mt-14 pt-10
+          transition={{ duration: 0.45, delay: 0.25 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mt-12 pt-10
             border-t border-ink/10"
         >
           {STATS.map((s) => (
@@ -118,13 +102,13 @@ export default function ManifestoScene() {
               <div
                 className="font-display font-light"
                 style={{
-                  fontSize: "clamp(2.4rem, 4.5vw, 4rem)",
+                  fontSize: "clamp(2.25rem, 4vw, 3.5rem)",
                   color: "var(--color-golden-warm)",
                 }}
               >
                 {s.value}
               </div>
-              <div className="text-[12px] tracking-[0.24em] uppercase text-ink-muted mt-3">
+              <div className="text-xs tracking-[0.2em] uppercase text-ink-soft mt-2.5">
                 {s.label}
               </div>
             </div>

@@ -22,38 +22,40 @@ export default function AnimatedText({
   as: Tag = "h1",
   splitBy = "words",
 }: AnimatedTextProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10%" });
+  const ref = useRef<HTMLHeadingElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.05 });
 
   const parts = splitBy === "chars" ? text.split("") : text.split(" ");
 
   return (
     <Tag
-      ref={ref as React.RefObject<HTMLHeadingElement>}
-      className={`overflow-hidden ${className}`}
+      ref={ref}
+      className={className}
       style={style}
       aria-label={text}
     >
       {parts.map((part, i) => (
-        <motion.span
+        <span
           key={i}
-          initial={{ y: 100, opacity: 0, rotateX: -60 }}
-          animate={isInView ? { y: 0, opacity: 1, rotateX: 0 } : {}}
-          transition={{
-            duration: 0.42,
-            delay: delay + i * stagger,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="inline-block"
-          style={{
-            transformOrigin: "bottom center",
-            whiteSpace: splitBy === "chars" ? "pre" : undefined,
-            perspective: "600px",
-          }}
+          className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em]"
         >
-          {part}
-          {splitBy === "words" && i < parts.length - 1 ? "\u00A0" : ""}
-        </motion.span>
+          <motion.span
+            initial={{ y: "100%", opacity: 0 }}
+            animate={isInView ? { y: "0%", opacity: 1 } : {}}
+            transition={{
+              duration: 0.38,
+              delay: Math.min(delay, 0.12) + Math.min(i * Math.min(stagger, 0.025), 0.18),
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="inline-block"
+            style={{
+              whiteSpace: splitBy === "chars" ? "pre" : undefined,
+            }}
+          >
+            {part}
+            {splitBy === "words" && i < parts.length - 1 ? "\u00A0" : ""}
+          </motion.span>
+        </span>
       ))}
     </Tag>
   );

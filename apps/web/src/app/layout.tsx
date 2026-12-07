@@ -1,4 +1,7 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
+import { Playfair_Display, DM_Sans, DM_Mono, Bodoni_Moda } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import { FilterProvider } from "@/context/FilterContext";
@@ -6,7 +9,33 @@ import VeloraScrollBackground from "@/components/VeloraScrollBackground";
 import VeloraCursor from "@/components/VeloraCursor";
 import WatchlistDrawer from "@/components/WatchlistDrawer";
 import { TrailerProvider } from "@/context/TrailerContext";
-import { Analytics } from "@vercel/analytics/next";
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-bodoni",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "VELORA - Today, Fate Chooses Your Film",
@@ -28,12 +57,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${playfairDisplay.variable} ${dmSans.variable} ${dmMono.variable} ${bodoniModa.variable}`}
+    >
       <head>
         <link rel="preload" as="image" href="/assets/backgrounds/velora-bg-amber.avif" type="image/avif" />
         <link rel="preload" as="image" href="/assets/backgrounds/velora-bg-champagne.avif" type="image/avif" />
       </head>
       <body className="antialiased" suppressHydrationWarning>
+        <a href="#main-content" className="velora-skip-link">
+          Skip to content
+        </a>
         <VeloraScrollBackground />
         <VeloraCursor />
         <TrailerProvider>
@@ -44,6 +79,7 @@ export default function RootLayout({
         </TrailerProvider>
         <div className="velora-grain" aria-hidden="true" />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

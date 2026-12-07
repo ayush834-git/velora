@@ -16,11 +16,11 @@ interface CuratedSceneProps {
 
 const MOOD_PREFERRED_IDS: Record<string, number[]> = {
   "mind-bending": [157336, 11324, 49538, 68718],  // Interstellar, Shutter Island, X-Men: FC, Django
-  "comfort":      [129, 12477, 10681, 372058],     // Spirited Away, Grave of Fireflies, WALL-E, Your Name
-  "dark":         [155, 769, 240, 274],             // Dark Knight, GoodFellas, Godfather II, Chinatown
-  "romantic":     [140607, 4935, 11036, 8587],      // DDLJ, Howl's Castle, The Notebook, The Vow
-  "epic":         [120, 122, 121, 1726],            // LOTR 1/2/3, Iron Man
-  "underrated":   [424, 637, 578, 244786],          // Schindler's, Life is Beautiful, Prisoners, Whiplash
+  "comfort":      [129, 372058, 12477, 10681],     // Spirited Away, Your Name, Grave of Fireflies, WALL-E
+  "dark":         [155, 238, 769, 240],             // Dark Knight, Godfather, GoodFellas, Godfather II
+  "romantic":     [19404, 13, 140607, 11036],       // DDLJ, Forrest Gump, The Notebook
+  "epic":         [27205, 603, 569094, 120],        // Inception, The Matrix, Spider-Verse, LOTR
+  "underrated":   [496243, 244786, 424, 637],       // Parasite, Whiplash, Schindler's, Life is Beautiful
 };
 
 function MoodCard({
@@ -36,81 +36,65 @@ function MoodCard({
   isInView: boolean;
   onSelect: () => void;
 }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const tiltX = ((y - centerY) / centerY) * -12;
-    const tiltY = ((x - centerX) / centerX) * 12;
-    setTilt({ x: tiltX, y: tiltY });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-    setIsHovered(false);
-  };
+  const [imgError, setImgError] = useState(false);
 
   return (
     <motion.button
+      type="button"
       onClick={onSelect}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      initial={{ opacity: 0, y: 28, scale: 0.96 }}
       animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{
-        duration: 1,
-        delay: 0.4 + index * 0.12,
+        duration: 0.45,
+        delay: Math.min(index * 0.04, 0.16),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="mood-card relative overflow-hidden rounded-2xl md:rounded-3xl cursor-pointer text-left border border-white/40"
-      style={{ height: "clamp(13rem, 22vw, 19rem)",
-        transform: isHovered
-          ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.02, 1.02, 1.02)`
-          : "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
-        transition: isHovered ? "none" : "transform 0.5s ease-out",
+      whileHover={{ y: -4 }}
+      className="mood-card group relative overflow-hidden rounded-2xl cursor-pointer text-left border border-[#1A1A2E]/15 bg-gradient-to-br from-[#1E1C34] via-[#161528] to-[#0E0E1B] shadow-[0_14px_38px_rgba(26,26,46,0.16)] transition-shadow duration-300 hover:shadow-[0_24px_56px_rgba(26,26,46,0.28)]"
+      style={{
+        height: "clamp(13.5rem, 20vw, 18rem)",
         "--mood-glow": `${mood.accentColor}30`,
-        transformStyle: "preserve-3d",
       } as React.CSSProperties}
       data-cursor-hover
     >
-      {/* Backdrop image */}
-      {backdropUrl && (
-        <div className="absolute inset-0 bg-ink/5" style={{ transform: "translateZ(-20px)" }}>
+      {/* Backdrop image with atmospheric dark scrim */}
+      {backdropUrl && !imgError && (
+        <div className="absolute inset-0">
           <Image
             src={backdropUrl}
             alt=""
             fill
-            sizes="(max-width: 768px) 50vw, 33vw"
-            className={`object-cover opacity-100 transition-transform duration-700 ease-out ${isHovered ? "scale-110" : "scale-100"}`}
-            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 32vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            onError={() => setImgError(true)}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A]/90 via-[#0D0D1A]/35 to-[#0D0D1A]/15" />
         </div>
       )}
 
-      {/* Accent corner glow */}
+      {/* Subtle accent glow */}
       <div
-        className={`absolute top-0 right-0 w-32 h-32 rounded-full transition-opacity duration-500 -translate-y-1/2 translate-x-1/2 ${isHovered ? "opacity-40" : "opacity-20"}`}
+        className="absolute top-0 right-0 w-36 h-36 rounded-full opacity-20 group-hover:opacity-35 transition-opacity duration-500 -translate-y-1/2 translate-x-1/2 pointer-events-none"
         style={{
-          background: `radial-gradient(circle, ${mood.accentColor}, transparent)`,
+          background: `radial-gradient(circle, ${mood.accentColor}, transparent 70%)`,
         }}
       />
 
       {/* Label */}
-      <div className="relative z-10 h-full flex flex-col justify-end p-6 md:p-8 drop-shadow-md" style={{ transform: "translateZ(30px)" }}>
-        <h3
-          className="font-display font-semibold text-2xl md:text-3xl mb-2 text-white"
-          style={{ color: mood.accentColor, textShadow: "0 2px 4px rgba(0,0,0,0.5)" }}
-        >
+      <div className="relative z-10 h-full flex flex-col justify-end p-6 md:p-7">
+        <div className="flex items-center gap-2 mb-2">
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ backgroundColor: mood.accentColor }}
+          />
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#F5F0E8]/75">
+            Mood
+          </span>
+        </div>
+        <h3 className="font-display font-medium text-2xl md:text-[28px] leading-tight mb-1.5 text-[#F5F0E8]">
           {mood.label}
         </h3>
-        <p className="text-sm md:text-base text-white/90 font-medium" style={{ textShadow: "0 1px 3px rgba(0,0,0,0.6)" }}>
+        <p className="text-sm md:text-[15px] text-[#F5F0E8]/85 font-body leading-snug">
           {mood.subtitle}
         </p>
       </div>
@@ -120,7 +104,7 @@ function MoodCard({
 
 export default function CuratedScene({ movies, onMoodSelect }: CuratedSceneProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-10%" });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.05 });
   const router = useRouter();
   const [isTransitioning, setIsTransitioning] = useState(false);
 
@@ -156,33 +140,33 @@ export default function CuratedScene({ movies, onMoodSelect }: CuratedSceneProps
   return (
     <section
       ref={sectionRef}
-      className={`scene relative flex flex-col items-center py-28 md:py-36 transition-all duration-500 ${
-        isTransitioning ? "blur-sm scale-105 opacity-80" : ""
+      className={`scene relative flex flex-col items-center py-20 md:py-28 transition-all duration-500 ${
+        isTransitioning ? "blur-sm scale-[1.02] opacity-80" : ""
       }`}
       id="curated"
     >
       {/* Section heading */}
-      <div className="relative z-10 text-center mb-14 md:mb-20 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto">
+      <div className="relative z-10 text-center mb-12 md:mb-16 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto">
         <motion.span
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="font-display text-[13px] tracking-[0.4em] uppercase text-golden-warm/80 mb-5 block"
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="velora-eyebrow mb-4"
         >
           Curated Intelligence
         </motion.span>
         <AnimatedText
           text="What story are you craving?"
-          className="font-display font-extralight text-ink"
+          className="velora-section-title font-display font-light text-ink"
           style={{ fontSize: "var(--text-headline)" }}
-          delay={0.3}
+          delay={0.2}
           splitBy="words"
           as="h2"
         />
       </div>
 
       {/* Mood grid */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
         {MOODS.map((mood, i) => {
           const backdropUrl = moodBackdrops[mood.id]
             ? getImageUrl(moodBackdrops[mood.id]!, IMAGE_SIZES.backdrop.medium)

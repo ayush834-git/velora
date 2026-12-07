@@ -27,54 +27,56 @@ export default function HowItWorksScene() {
   return (
     <section
       ref={ref}
-      className="relative px-6 md:px-12 lg:px-16 py-28 md:py-36 overflow-hidden"
+      className="relative px-6 md:px-12 lg:px-16 py-20 md:py-28 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(232,168,56,0.05),transparent_50%)] pointer-events-none z-0" />
-
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="block text-[13px] tracking-[0.42em] uppercase text-golden-warm mb-12 md:mb-16 text-center md:text-left"
+          className="mb-12 md:mb-14 text-center md:text-left"
         >
-          The Ritual
-        </motion.span>
+          <span className="velora-eyebrow mb-3">
+            The Ritual
+          </span>
+          <h2
+            className="velora-section-title font-display font-light text-ink"
+            style={{ fontSize: "var(--text-headline)" }}
+          >
+            Three steps to your{" "}
+            <span className="text-golden-warm font-normal italic">next obsession</span>
+          </h2>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {STEPS.map((step, i) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{
-                duration: 0.8,
-                delay: i * 0.15,
+                duration: 0.65,
+                delay: i * 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              whileHover={{ y: -8, backgroundColor: "rgba(255,255,255,0.08)", borderColor: "rgba(255,255,255,0.15)" }}
-              className="relative p-10 md:p-12 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/[0.08] transition-all duration-500 overflow-hidden group border-b-white/[0.02] border-r-white/[0.02]"
+              whileHover={{ y: -4 }}
+              className="relative p-8 md:p-10 rounded-2xl bg-[#FAF6EE]/80 backdrop-blur-md border border-[#1A1A2E]/10 shadow-[0_12px_36px_rgba(26,26,46,0.05)] hover:border-[#9A7420]/35 transition-all duration-300 overflow-hidden group"
             >
-              <div className="absolute top-0 left-0 w-32 h-32 bg-golden opacity-0 group-hover:opacity-10 transition-opacity duration-700 blur-[40px] -translate-x-1/2 -translate-y-1/2" />
-              
               <div
-                className="font-display font-extralight leading-none mb-8 select-none opacity-80 text-gradient-gold"
+                className="font-display font-extralight leading-none mb-6 select-none text-gradient-gold"
                 style={{
-                  fontSize: "clamp(4rem, 7vw, 6rem)",
+                  fontSize: "clamp(3rem, 5vw, 4.5rem)",
                 }}
               >
                 {step.number}
               </div>
-              
-              <div className="w-10 h-[2px] mb-8 bg-gradient-to-r from-golden to-transparent opacity-60" />
-              
-              <h3
-                className="font-display font-medium text-golden mb-5 tracking-wide"
-                style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.6rem)" }}
-              >
+
+              <div className="w-10 h-[2px] mb-6 bg-gradient-to-r from-[#9A7420] to-transparent opacity-60" />
+
+              <h3 className="font-display font-medium text-ink mb-4 tracking-tight text-xl md:text-2xl">
                 {step.title}
               </h3>
-              <p className="text-ink-soft/80 leading-[2.0] font-body" style={{ fontSize: "clamp(0.95rem, 1.2vw, 1.1rem)" }}>
+              <p className="text-ink-soft leading-[1.7] font-body text-base">
                 {step.body}
               </p>
             </motion.div>

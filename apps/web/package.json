@@ -12,6 +12,7 @@
     "@gsap/react": "^2.1.2",
     "@studio-freight/lenis": "^1.0.42",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.34.3",
     "gsap": "^3.14.2",

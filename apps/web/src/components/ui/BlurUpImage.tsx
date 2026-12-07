@@ -90,14 +90,12 @@ export default function BlurUpImage({
           alt={alt}
           fill
           sizes={sizes}
-          quality={95}
           className={`object-cover transition-opacity duration-700 ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           priority={priority}
-          unoptimized={true}
         />
       ) : (
         <Image
@@ -106,14 +104,12 @@ export default function BlurUpImage({
           width={width || 300}
           height={height || 450}
           sizes={sizes}
-          quality={95}
           className={`object-cover transition-opacity duration-700 ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           priority={priority}
-          unoptimized={true}
         />
       )}
     </div>

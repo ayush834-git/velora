@@ -34,10 +34,9 @@ export default function MovieCard({
       layoutId={`movie-card-${movie.id}`}
       onClick={onClick}
       whileHover={{
-        y: -6,
-        scale: 1.03,
-        rotateY: 2,
-        boxShadow: "0 24px 56px rgba(0,0,0,0.16), 0 0 28px rgba(232,168,56,0.14)",
+        y: -5,
+        scale: 1.02,
+        boxShadow: "0 20px 48px rgba(26,26,46,0.16), 0 0 24px rgba(201,168,76,0.16)",
       }}
       whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
@@ -45,7 +44,6 @@ export default function MovieCard({
       style={{
         width,
         height,
-        transformStyle: "preserve-3d",
         boxShadow: "0 8px 28px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.05)",
         transition: "transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1)",
       }}
@@ -59,14 +57,14 @@ export default function MovieCard({
         className="rounded-2xl"
       />
 
-      <div className="absolute inset-0 z-20 rounded-2xl bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="absolute inset-0 z-20 rounded-2xl bg-gradient-to-t from-ink/75 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
       {showInfo && (
         <div className="absolute bottom-0 left-0 right-0 z-30 translate-y-4 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           <p className="truncate font-display text-sm font-semibold text-white">{movie.title}</p>
           <div className="mt-1 flex items-center gap-2">
-            <span className="text-xs text-golden-light">* {rating.toFixed(1)}</span>
-            <span className="text-xs text-white/60">{movie.release_date?.slice(0, 4)}</span>
+            <span className="text-xs text-golden-light">★ {rating.toFixed(1)}</span>
+            <span className="text-xs text-white/75">{movie.release_date?.slice(0, 4)}</span>
           </div>
         </div>
       )}

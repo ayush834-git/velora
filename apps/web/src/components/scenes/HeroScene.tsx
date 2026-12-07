@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import GlowButton from "@/components/ui/GlowButton";
 import CinematicDust from "@/components/ui/CinematicDust";
@@ -41,6 +42,7 @@ function SubtitleCycler({ prefersReduced }: { prefersReduced: boolean }) {
 }
 
 export default function HeroScene() {
+  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
   const title = "Today, fate chooses your film.";
@@ -68,94 +70,94 @@ export default function HeroScene() {
   };
 
   return (
-    <section ref={sectionRef} className="scene relative min-h-screen flex items-center justify-center py-12 md:py-16 [transform:translateZ(0)]">
-      <div
-        id="hero"
-        className="relative flex min-h-[90vh] md:min-h-screen w-full items-center justify-center overflow-hidden transform-gpu [backface-visibility:hidden]"
+    <section
+      id="hero"
+      ref={sectionRef}
+      className="scene relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden pt-20 pb-14 px-4 sm:px-6 md:px-12 transform-gpu [backface-visibility:hidden]"
+    >
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-b from-cream/10 via-cream-warm/5 to-transparent pointer-events-none"
+        initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
+        animate={prefersReduced ? undefined : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        style={prefersReduced ? undefined : { opacity: overlayOpacity }}
+      />
+
+      <div className="hero-grain" aria-hidden="true" />
+
+      <CinematicDust />
+
+      <motion.div
+        className="relative z-10 text-center w-full max-w-5xl mx-auto flex flex-col items-center"
+        style={prefersReduced ? undefined : { y: headlineY, opacity: headlineOpacity, scale: headlineScale }}
       >
         <motion.div
-          className="absolute inset-0 bg-gradient-to-b from-cream/10 via-cream-warm/5 to-transparent pointer-events-none"
-          initial={prefersReduced ? false : { opacity: 0, scale: 1.05 }}
-          animate={prefersReduced ? undefined : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          style={prefersReduced ? undefined : { opacity: overlayOpacity }}
-        />
-
-        <div className="hero-grain" aria-hidden="true" />
-
-        <CinematicDust />
-
-        <motion.div
-          className="relative z-10 text-center px-4 w-full max-w-5xl mx-auto flex flex-col items-center"
-          style={prefersReduced ? undefined : { y: headlineY, opacity: headlineOpacity, scale: headlineScale }}
+          className="mb-5"
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.div
-            className="mb-8"
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="font-display text-sm md:text-base tracking-[0.5em] uppercase text-golden-warm mb-6 block">
-              VELORA
-            </span>
-          </motion.div>
-
-          <h1
-            className="velora-hero-title font-accent font-light text-ink flex flex-wrap justify-center gap-[0.25em] py-2 mb-[1.6rem] text-[clamp(64px,8vw,140px)]"
-            aria-label={title}
-          >
-            {titleWords.map((wordObj, wi) => (
-              <motion.span
-                key={wi}
-                className="inline-block will-change-transform"
-                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-                animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.4,
-                  delay: 0.1 + wi * 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                {wordObj.word}
-              </motion.span>
-            ))}
-          </h1>
-
-          <SubtitleCycler prefersReduced={prefersReduced} />
-
-          <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-5 mt-8"
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <GlowButton onClick={scrollToSpin} variant="primary" size="lg">
-              Spin Now
-            </GlowButton>
-            <GlowButton onClick={() => (window.location.href = "/watchlist")} variant="secondary" size="lg">
-              My Watchlist
-            </GlowButton>
-          </motion.div>
+          <span className="velora-eyebrow">
+            VELORA
+          </span>
         </motion.div>
 
-        <motion.div
-          className="absolute bottom-12 left-0 right-0 overflow-hidden flex justify-center opacity-60"
-          initial={prefersReduced ? false : { opacity: 0 }}
-          animate={prefersReduced ? undefined : { opacity: 0.6 }}
-          transition={{ duration: 0.28, delay: 0.62 }}
-          title="Scroll to discover"
+        <h1
+          className="velora-hero-title font-accent font-light text-ink flex flex-wrap justify-center gap-x-[0.26em] gap-y-[0.06em] py-1 mb-4"
+          style={{ fontSize: "var(--text-hero)" }}
+          aria-label={title}
         >
-          <motion.div
-            className="h-[2px] w-48 flex gap-3"
-            animate={{ opacity: [0.2, 0.8, 0.2] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          >
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="h-full w-4 bg-golden" />
-            ))}
-          </motion.div>
+          {titleWords.map((wordObj, wi) => (
+            <motion.span
+              key={wi}
+              className="inline-block will-change-transform"
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.4,
+                delay: 0.1 + wi * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {wordObj.word}
+            </motion.span>
+          ))}
+        </h1>
+
+        <SubtitleCycler prefersReduced={prefersReduced} />
+
+        <motion.div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6"
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <GlowButton onClick={scrollToSpin} variant="primary" size="lg">
+            Spin Now
+          </GlowButton>
+          <GlowButton onClick={() => router.push("/watchlist")} variant="secondary" size="lg">
+            My Watchlist
+          </GlowButton>
         </motion.div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        className="absolute bottom-8 left-0 right-0 overflow-hidden flex justify-center opacity-60"
+        initial={prefersReduced ? false : { opacity: 0 }}
+        animate={prefersReduced ? undefined : { opacity: 0.6 }}
+        transition={{ duration: 0.28, delay: 0.62 }}
+        title="Scroll to discover"
+      >
+        <motion.div
+          className="h-[2px] w-48 flex gap-3"
+          animate={{ opacity: [0.2, 0.8, 0.2] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        >
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="h-full w-4 bg-golden" />
+          ))}
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

@@ -34,21 +34,24 @@ export default function Navbar() {
     <>
       <motion.div className="scroll-progress" style={{ scaleX }} />
 
-      <motion.nav
+      <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-        className={`fixed left-0 right-0 z-50 flex justify-center transition-all duration-400 ${scrolled ? 'top-3 px-4' : 'top-0 px-0'}`}
+        className={`fixed left-0 right-0 z-50 flex flex-col items-center transition-all duration-400 ${scrolled ? 'top-3 px-4' : 'top-0 px-0'}`}
       >
-        <div
-          className={`w-full flex items-center justify-between max-w-7xl mx-auto px-6 md:px-12 rounded-full transition-all duration-400 ${scrolled
-            ? 'py-3 border-b border-[rgba(201,168,76,0.15)] backdrop-blur-[20px] bg-[rgba(245,240,232,0.72)] shadow-md max-w-4xl'
-            : 'py-5'
+        <nav
+          aria-label="Main navigation"
+          className={`w-full flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 md:px-12 rounded-full transition-all duration-400 ${scrolled
+            ? 'py-2.5 border border-[rgba(201,168,76,0.22)] backdrop-blur-[20px] bg-[rgba(245,240,232,0.86)] shadow-[0_12px_36px_rgba(26,26,46,0.08)] max-w-4xl'
+            : 'py-4 md:py-5'
           }`}
         >
           <button
+            type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-display tracking-[0.3em] uppercase text-ink hover:text-golden-warm transition-colors relative flex items-center h-full w-24 overflow-hidden"
+            aria-label="Velora — scroll to top"
+            className="font-display tracking-[0.24em] md:tracking-[0.28em] uppercase text-ink hover:text-golden-warm transition-colors relative flex items-center h-9 min-w-[116px] shrink-0"
             data-cursor-hover
             onMouseEnter={() => setLogoPeriodBounce(true)}
           >
@@ -56,11 +59,11 @@ export default function Navbar() {
               {scrolled ? (
                 <motion.span
                   key="v"
-                  initial={{ y: 20, opacity: 0 }}
+                  initial={{ y: 16, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-2xl md:text-3xl font-bold absolute left-0 flex items-baseline"
+                  exit={{ y: -16, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-2xl md:text-[28px] font-bold flex items-baseline whitespace-nowrap"
                 >
                   V
                   <motion.span
@@ -76,11 +79,11 @@ export default function Navbar() {
               ) : (
                 <motion.span
                   key="velora"
-                  initial={{ y: 20, opacity: 0 }}
+                  initial={{ y: 16, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-lg md:text-xl absolute left-0"
+                  exit={{ y: -16, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-base sm:text-lg md:text-xl whitespace-nowrap"
                 >
                   VELORA
                 </motion.span>
@@ -88,10 +91,11 @@ export default function Navbar() {
             </AnimatePresence>
           </button>
 
-          <div className="flex items-center gap-5 md:gap-8">
+          <div className="flex items-center gap-2.5 sm:gap-5 md:gap-7">
             <button
+              type="button"
               onClick={() => scrollToSection('curated')}
-              className="hidden md:block text-sm tracking-widest uppercase text-ink-soft hover:text-ink transition-colors"
+              className="hidden lg:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
               Discover
@@ -99,15 +103,16 @@ export default function Navbar() {
 
             <Link
               href="/browse"
-              className="hidden md:block text-sm tracking-widest uppercase text-ink-soft hover:text-ink transition-colors"
+              className="hidden md:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
               Browse
             </Link>
 
             <button
+              type="button"
               onClick={() => scrollToSection('spin')}
-              className="hidden md:block text-sm tracking-widest uppercase text-ink-soft hover:text-ink transition-colors"
+              className="hidden lg:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
               Spin
@@ -115,7 +120,7 @@ export default function Navbar() {
 
             <Link
               href="/watchlist"
-              className="text-xs md:text-sm tracking-widest uppercase text-ink-soft hover:text-ink transition-colors"
+              className="hidden sm:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
               Watchlist
@@ -125,13 +130,13 @@ export default function Navbar() {
 
             <MagneticButton
               onClick={() => scrollToSection('spin')}
-              className={`btn-premium text-sm uppercase font-medium border border-golden/45 text-[#1A1A2E] ${activeFilters.length > 0 ? 'ring-2 ring-golden/35 shadow-[0_0_24px_rgba(201,168,76,0.35)]' : ''} ${scrolled ? 'px-4 py-1.5 text-xs' : ''}`}
+              className={`btn-premium text-xs uppercase font-medium tracking-[0.14em] border border-[#9A7420]/35 text-[#1A1A2E] ${activeFilters.length > 0 ? 'ring-2 ring-[#C9A84C]/45 shadow-[0_0_24px_rgba(201,168,76,0.28)]' : ''} ${scrolled ? '!px-5 !py-2.5' : ''}`}
               data-cursor="SPIN"
             >
               Spin Now
             </MagneticButton>
           </div>
-        </div>
+        </nav>
 
         <AnimatePresence>
           {activeFilters.length > 0 && (
@@ -141,26 +146,35 @@ export default function Navbar() {
               animate={{ opacity: 1, scaleY: 1, y: 0 }}
               exit={{ opacity: 0, scaleY: 0.92, y: -6 }}
               transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
-              className="overflow-hidden border-t border-golden/20 bg-golden/[0.07] origin-top"
+              className={`w-full overflow-hidden origin-top transition-all duration-300 ${
+                scrolled
+                  ? 'mt-2 max-w-4xl rounded-2xl border border-[#C9A84C]/25 bg-[rgba(245,240,232,0.92)] backdrop-blur-md shadow-sm'
+                  : 'border-y border-[#C9A84C]/20 bg-[rgba(245,240,232,0.88)] backdrop-blur-md'
+              }`}
             >
-              <div className="flex items-center gap-3 flex-wrap px-6 md:px-12 py-2 min-h-[2.5rem] max-w-7xl mx-auto">
-                <span className="text-[10px] tracking-[0.3em] uppercase text-ink-muted shrink-0">Filtering by</span>
+              <div className="flex items-center gap-3 flex-wrap px-4 sm:px-6 md:px-12 py-2.5 min-h-[2.75rem] max-w-7xl mx-auto">
+                <span className="text-xs tracking-[0.2em] uppercase text-ink-soft shrink-0">
+                  Filtering by
+                </span>
                 {activeFilters.map(([key, value]) => (
                   <motion.button
                     key={key}
-                    initial={{ scale: 0.8, opacity: 0 }}
+                    type="button"
+                    initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => setFilter(key, null)}
-                    className="flex items-center gap-1.5 h-7 px-3 rounded-full bg-golden text-[#F5F0E8] text-[11px] tracking-wide hover:bg-golden-warm transition-colors shrink-0"
+                    aria-label={`Remove filter ${value}`}
+                    className="flex items-center gap-2 min-h-[32px] px-3.5 rounded-full bg-[#1A1A2E] text-[#F5F0E8] text-xs tracking-wide hover:bg-[#9A7420] transition-colors shrink-0"
                   >
-                    {value}
-                    <span className="opacity-60 text-xs leading-none ml-0.5">x</span>
+                    <span>{value}</span>
+                    <span aria-hidden="true" className="opacity-75 text-sm leading-none">×</span>
                   </motion.button>
                 ))}
                 <button
+                  type="button"
                   onClick={clearFilters}
-                  className="text-[10px] tracking-widest uppercase text-ink-muted hover:text-ink transition-colors ml-auto"
+                  className="text-xs tracking-[0.16em] uppercase text-ink-soft hover:text-ink transition-colors ml-auto min-h-[32px] px-2"
                 >
                   Clear all
                 </button>
@@ -168,7 +182,7 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.nav>
+      </motion.header>
     </>
   );
 }

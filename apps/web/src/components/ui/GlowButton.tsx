@@ -21,39 +21,37 @@ export default function GlowButton({
   ...rest
 }: GlowButtonProps) {
   const variants = {
-    primary:
-      "btn-primary text-white border border-golden/45",
+    primary: "btn-primary text-[#1A1A2E] border border-[#C9A84C]/50",
     secondary:
-      "bg-white/75 border border-ink/12 text-ink-light hover:bg-white hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)]",
+      "bg-white/75 backdrop-blur-sm border border-[#1A1A2E]/15 text-[#1A1A2E] hover:bg-white hover:border-[#1A1A2E]/30 hover:shadow-[0_10px_26px_rgba(26,26,46,0.08)]",
     ghost:
-      "bg-transparent text-ink-soft hover:text-ink hover:bg-white/30",
+      "bg-transparent border border-[#1A1A2E]/15 text-[#1A1A2E]/80 hover:text-[#1A1A2E] hover:bg-white/40",
   };
 
   const sizes = {
-    md: "btn-premium text-sm",
-    lg: "btn-premium text-base",
+    md: "min-h-[44px] px-7 py-3 text-xs md:text-[13px]",
+    lg: "min-h-[48px] px-8 py-3.5 text-xs md:text-[13px]",
   };
 
-  if (variant === 'primary') {
+  if (variant === "primary") {
     return (
       <MagneticButton
         onClick={onClick}
         className={`${sizes[size]} ${className}`}
-        {...rest}
+        {...(rest as Record<string, unknown>)}
       >
         {children}
       </MagneticButton>
-    )
+    );
   }
 
   return (
     <motion.button
+      type="button"
       onClick={onClick}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
-      className={`glow-button relative font-display tracking-[0.03em] uppercase
-        transition-colors transition-shadow duration-300 cursor-pointer
-        ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`glow-button relative inline-flex items-center justify-center gap-2 rounded-full font-body font-medium tracking-[0.14em] uppercase whitespace-nowrap transition-all duration-300 cursor-pointer ${variants[variant]} ${sizes[size]} ${className}`}
       data-cursor-hover
       {...rest}
     >

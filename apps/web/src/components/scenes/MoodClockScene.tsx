@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useFilters } from "@/context/FilterContext";
 
@@ -9,10 +9,7 @@ interface TimeMood {
   headline: string;
   sub: string;
   mood: string;
-  icon: string;
   accent: string;
-  shadow: string;
-  bg: string;
   label: string;       // used in day-progress bar
   btnText: string;     // CTA label — never uses "tonight"
 }
@@ -21,57 +18,57 @@ function getTimeMood(hour: number): TimeMood {
   if (hour >= 5 && hour < 8) return {
     headline: "Morning light.",
     sub: "Something gentle to ease into the day.",
-    mood: "Comfort", icon: "🌅",
-    accent: "#f59e0b", shadow: "rgba(245,158,11,0.4)",
-    bg: "rgba(245,158,11,0.07)", label: "Early Morning",
+    mood: "Comfort",
+    accent: "#C9A84C",
+    label: "Early Morning",
     btnText: "Set Comfort · Pick Now",
   };
   if (hour >= 8 && hour < 12) return {
     headline: "Clear-headed.",
     sub: "Something to sharpen the imagination right now.",
-    mood: "Mind-Bending", icon: "☀️",
-    accent: "#38bdf8", shadow: "rgba(56,189,248,0.4)",
-    bg: "rgba(56,189,248,0.06)", label: "Morning",
+    mood: "Mind-Bending",
+    accent: "#C9A84C",
+    label: "Morning",
     btnText: "Set Mind-Bending · Pick Now",
   };
   if (hour >= 12 && hour < 15) return {
     headline: "Midday drift.",
     sub: "Something epic to carry you through the afternoon.",
-    mood: "Epic", icon: "⚡",
-    accent: "#06b6d4", shadow: "rgba(6,182,212,0.4)",
-    bg: "rgba(6,182,212,0.06)", label: "Midday",
+    mood: "Epic",
+    accent: "#C9A84C",
+    label: "Midday",
     btnText: "Set Epic · Pick Now",
   };
   if (hour >= 15 && hour < 18) return {
     headline: "Afternoon glow.",
     sub: "Something warm and romantic for now.",
-    mood: "Romantic", icon: "🌸",
-    accent: "#ec4899", shadow: "rgba(236,72,153,0.4)",
-    bg: "rgba(236,72,153,0.05)", label: "Afternoon",
+    mood: "Romantic",
+    accent: "#C9A84C",
+    label: "Afternoon",
     btnText: "Set Romantic · Pick Now",
   };
   if (hour >= 18 && hour < 21) return {
     headline: "Golden hour.",
     sub: "Something that earns its ending.",
-    mood: "Comfort", icon: "🌆",
-    accent: "#e8a838", shadow: "rgba(232,168,56,0.45)",
-    bg: "rgba(232,168,56,0.07)", label: "Golden Hour",
+    mood: "Comfort",
+    accent: "#C9A84C",
+    label: "Golden Hour",
     btnText: "Set Comfort · Pick Now",
   };
   if (hour >= 21 && hour < 23) return {
     headline: "Late evening.",
     sub: "Something that holds weight.",
-    mood: "Dark", icon: "🌙",
-    accent: "#dc2626", shadow: "rgba(220,38,38,0.4)",
-    bg: "rgba(220,38,38,0.06)", label: "Evening",
+    mood: "Dark",
+    accent: "#C9A84C",
+    label: "Evening",
     btnText: "Set Dark · Pick Now",
   };
   return {
     headline: "The quiet hours.",
     sub: "Something that asks the hard questions.",
-    mood: "Mind-Bending", icon: "🌌",
-    accent: "#9b7aed", shadow: "rgba(155,122,237,0.4)",
-    bg: "rgba(155,122,237,0.06)", label: "Late Night",
+    mood: "Mind-Bending",
+    accent: "#C9A84C",
+    label: "Late Night",
     btnText: "Set Mind-Bending · Pick Now",
   };
 }
@@ -81,140 +78,58 @@ function pad(n: number) {
 }
 
 // ─── Single flip card ─────────────────────────────────────────────────────────
-interface FlipCardProps {
-  digit: string;
-  accent: string;
-}
-
-function FlipCard({ digit, accent }: FlipCardProps) {
-  const [displayed, setDisplayed] = useState(digit);
-  const [flipping, setFlipping] = useState(false);
-  const [incoming, setIncoming] = useState(digit);
-  const prevRef = useRef(digit);
-
-  useEffect(() => {
-    if (digit === prevRef.current) return;
-    setIncoming(digit);
-    setFlipping(true);
-    const t = setTimeout(() => {
-      setDisplayed(digit);
-      setFlipping(false);
-      prevRef.current = digit;
-    }, 320);
-    return () => clearTimeout(t);
-  }, [digit]);
-
-  const glowStyle = {
-    textShadow: `0 0 28px ${accent}99, 0 0 8px ${accent}44`,
-  };
-
-  const topHalfStyle: React.CSSProperties = {
-    height: "50%",
-    borderRadius: "14px 14px 0 0",
-    background: "linear-gradient(180deg, #232040 0%, #1a1830 100%)",
-  };
-  
-  const bottomHalfStyle: React.CSSProperties = {
-    height: "50%",
-    borderRadius: "0 0 14px 14px",
-    background: "linear-gradient(180deg, #15132a 0%, #0d0c1e 100%)",
-  };
-
-  const textStyle: React.CSSProperties = {
-    fontFamily: "'Share Tech Mono', monospace",
-    fontSize: 68,
-    lineHeight: "130px",
-    width: "100%",
-    textAlign: "center",
-    height: 130,
-    ...glowStyle,
-  };
-
+function FlipCard({ digit, accent }: { digit: string; accent: string }) {
   return (
     <div
-      className="relative"
-      style={{ width: 110, height: 130, perspective: 500 }}
+      className="relative w-[58px] h-[74px] sm:w-[86px] sm:h-[106px] md:w-[104px] md:h-[124px] shrink-0"
+      style={{ perspective: 500 }}
     >
       {/* Dark card body */}
       <div
-        className="absolute inset-0 rounded-2xl"
+        className="absolute inset-0 rounded-xl sm:rounded-2xl"
         style={{
           background: "linear-gradient(160deg, #1c1a30 0%, #0f0e1e 100%)",
-          boxShadow: "0 20px 50px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.04) inset",
+          boxShadow: "0 16px 40px rgba(26,26,46,0.28), 0 1px 0 rgba(255,255,255,0.06) inset",
         }}
       />
 
-      {/* Static top half */}
-      <div className="absolute top-0 left-0 right-0 overflow-hidden" style={topHalfStyle}>
-        <div className="absolute top-0 left-0 right-0 font-mono text-white select-none" style={textStyle}>
-          {displayed}
-        </div>
-      </div>
-
-      {/* Static bottom half */}
-      <div className="absolute bottom-0 left-0 right-0 overflow-hidden" style={bottomHalfStyle}>
-        <div className="absolute bottom-0 left-0 right-0 font-mono text-white select-none" style={textStyle}>
-          {displayed}
-        </div>
-      </div>
-
-      {/* Animated flap — falls showing old digit */}
-      {flipping && (
+      {/* Split digit reveal */}
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
-          className="absolute top-0 left-0 right-0 overflow-hidden"
+          key={digit}
+          initial={{ opacity: 0, rotateX: -28 }}
+          animate={{ opacity: 1, rotateX: 0 }}
+          exit={{ opacity: 0, rotateX: 28 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 flex items-center justify-center font-mono text-[#F5F0E8] select-none text-[34px] sm:text-[52px] md:text-[64px] leading-none"
           style={{
-            ...topHalfStyle,
-            transformOrigin: "bottom center",
-            zIndex: 4,
+            fontFamily: "var(--font-mono)",
+            textShadow: `0 0 22px ${accent}55`,
           }}
-          initial={{ rotateX: 0 }}
-          animate={{ rotateX: -92 }}
-          transition={{ duration: 0.28, ease: "easeIn" }}
         >
-          <div className="absolute top-0 left-0 right-0 font-mono text-white select-none" style={textStyle}>
-            {prevRef.current}
-          </div>
+          {digit}
         </motion.div>
-      )}
-
-      {/* Incoming bottom flap — rises showing new digit */}
-      {flipping && (
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 overflow-hidden"
-          style={{
-            ...bottomHalfStyle,
-            transformOrigin: "top center",
-            zIndex: 5,
-          }}
-          initial={{ rotateX: 90 }}
-          animate={{ rotateX: 0 }}
-          transition={{ duration: 0.28, ease: "easeOut", delay: 0.26 }}
-        >
-          <div className="absolute bottom-0 left-0 right-0 font-mono text-white select-none" style={textStyle}>
-            {incoming}
-          </div>
-        </motion.div>
-      )}
+      </AnimatePresence>
 
       {/* Horizontal fold crease */}
       <div
         className="absolute left-0 right-0 z-10 pointer-events-none"
-        style={{ top: "50%", height: 2, background: "rgba(0,0,0,0.55)" }}
+        style={{ top: "50%", height: 1.5, background: "rgba(0,0,0,0.45)" }}
       />
 
       {/* Corner screws */}
-      {[["top-2 left-2","tl"],["top-2 right-2","tr"],["bottom-2 left-2","bl"],["bottom-2 right-2","br"]].map(([pos])=>(
+      {[["top-1.5 left-1.5 sm:top-2 sm:left-2"], ["top-1.5 right-1.5 sm:top-2 sm:right-2"], ["bottom-1.5 left-1.5 sm:bottom-2 sm:left-2"], ["bottom-1.5 right-1.5 sm:bottom-2 sm:right-2"]].map(([pos]) => (
         <div
           key={pos}
           className={`absolute w-1.5 h-1.5 rounded-full z-10 ${pos}`}
-          style={{ background: "radial-gradient(circle at 35% 35%, #2a2840, #141226)", border: "1px solid rgba(255,255,255,0.05)" }}
+          style={{ background: "radial-gradient(circle at 35% 35%, #2a2840, #141226)", border: "1px solid rgba(255,255,255,0.06)" }}
         />
       ))}
 
-      {/* Accent LED strip at bottom edge */}
+      {/* Accent hairline at bottom edge */}
       <div
-        className="absolute bottom-0 left-4 right-4 rounded-full z-10"
-        style={{ height: 1, background: accent, boxShadow: `0 0 6px ${accent}`, opacity: 0.6 }}
+        className="absolute bottom-0 left-3 right-3 rounded-full z-10 opacity-55"
+        style={{ height: 1.5, background: accent }}
       />
     </div>
   );
@@ -226,54 +141,51 @@ export default function MoodClockScene() {
   const [accepted, setAccepted] = useState(false);
   const { setFilter } = useFilters();
 
-  // Client-only to prevent SSR hydration mismatch
+  // Client-only async tick prevents SSR mismatch and synchronous effect cascades
   useEffect(() => {
-    setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
+    const syncId = window.setTimeout(() => setNow(new Date()), 0);
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => {
+      window.clearTimeout(syncId);
+      window.clearInterval(id);
+    };
   }, []);
 
   const handleAccept = useCallback(() => {
-    if (!now) return;
-    const mood = getTimeMood(now.getHours());
+    const currentHour = (now ?? new Date()).getHours();
+    const mood = getTimeMood(currentHour);
     setFilter("mood", mood.mood);
     setAccepted(true);
-    setTimeout(() => {
+    window.setTimeout(() => {
       document.getElementById("spin")?.scrollIntoView({ behavior: "smooth" });
-    }, 700);
+    }, 650);
   }, [now, setFilter]);
 
   const handleDecline = useCallback(() => {
     document.getElementById("curated")?.scrollIntoView({ behavior: "smooth" });
   }, []);
 
-  if (!now) return null;
-
-  const hour = now.getHours();
-  const min = now.getMinutes();
+  const hour = now ? now.getHours() : 20;
+  const min = now ? now.getMinutes() : 0;
   const mood = getTimeMood(hour);
-  const displayH = hour % 12 || 12;
-  const hStr = pad(displayH);
-  const mStr = pad(min);
+  const displayH = now ? (hour % 12 || 12) : 8;
+  const hStr = now ? pad(displayH) : "--";
+  const mStr = now ? pad(min) : "--";
   const ampm = hour < 12 ? "AM" : "PM";
 
   // Day progress (0–100)
-  const dayPct = ((hour * 60 + min) / (24 * 60)) * 100;
-
-  const isDay = hour >= 6 && hour < 18;
-  const outerBg = isDay ? "var(--color-cream)" : "#131221";
+  const dayPct = now ? ((hour * 60 + min) / (24 * 60)) * 100 : 75;
 
   return (
     <section
-      className="relative overflow-hidden flex items-center justify-center
-        px-6 md:px-12 lg:px-16 py-28 md:py-36"
+      id="mood-clock"
+      className="relative overflow-hidden flex items-center justify-center px-4 sm:px-6 md:px-12 lg:px-16 py-20 md:py-28"
     >
-      {/* Film strip perforation columns — purely decorative */}
+      {/* Film strip perforation columns — hidden on narrow viewports */}
       {["left-0", "right-0"].map((side) => (
         <div
           key={side}
-          className={`absolute top-0 bottom-0 ${side} flex flex-col
-            justify-around py-6 pointer-events-none`}
+          className={`hidden md:flex absolute top-0 bottom-0 ${side} flex-col justify-around py-6 pointer-events-none`}
           style={{ width: 52, opacity: 0.04 }}
         >
           {Array.from({ length: 24 }).map((_, i) => (
@@ -290,91 +202,70 @@ export default function MoodClockScene() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: `radial-gradient(ellipse 50% 45% at 50% 50%, ${mood.accent}14 0%, transparent 70%)`,
-          transition: "background 1.5s ease",
+          background: "radial-gradient(ellipse 50% 45% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%)",
         }}
       />
 
       <div className="relative z-10 flex flex-col items-center max-w-3xl w-full">
-
-        {/* Vintage Lobby Header */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-15%" }}
           transition={{ duration: 0.55 }}
-          className="flex flex-col items-center mb-8 md:mb-12"
+          className="flex flex-col items-center mb-8 md:mb-10 text-center"
         >
-          <span className="font-display text-[9px] tracking-[0.5em] uppercase text-golden/70 mb-3 border border-golden/20 px-4 py-1.5 rounded-full">
-            Velora Cinema
+          <span className="velora-eyebrow mb-3">
+            The Hour
           </span>
-          <span
-            className="font-display text-[11px] md:text-xs tracking-[0.3em] uppercase block"
-            style={{ color: mood.accent, transition: "color 1s ease" }}
-          >
+          <span className="font-display text-xs tracking-[0.26em] uppercase text-ink-soft">
             ✦ What are you watching today?
           </span>
         </motion.div>
 
         {/* Flip clock */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-10%" }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-          className="flex items-center gap-3 md:gap-5 mb-10 md:mb-14"
+          transition={{ duration: 0.65, ease: "easeOut" }}
+          className="flex items-center justify-center gap-1.5 sm:gap-3 md:gap-4 mb-10"
         >
-          {/* Hours */}
-          <div className="flex flex-col items-center gap-2">
-            <FlipCard digit={hStr[0]} accent={mood.accent} />
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <FlipCard digit={hStr[1]} accent={mood.accent} />
-          </div>
+          <FlipCard digit={hStr[0]} accent={mood.accent} />
+          <FlipCard digit={hStr[1]} accent={mood.accent} />
 
-          {/* Blinking colon */}
-          <div className="flex flex-col gap-3 mb-6">
+          {/* Colon */}
+          <div className="flex flex-col gap-2.5 px-0.5 sm:px-1">
             {[0, 1].map((i) => (
               <motion.div
                 key={i}
-                className="rounded-full"
-                style={{
-                  width: 9, height: 9,
-                  background: mood.accent,
-                  boxShadow: `0 0 10px ${mood.accent}`,
-                  transition: "background 1s, box-shadow 1s",
-                }}
-                animate={{ opacity: [0.8, 0.15, 0.8] }}
-                transition={{ duration: 1, repeat: Infinity, delay: i * 0.5 }}
+                className="rounded-full bg-[#9A7420] w-2 h-2"
+                animate={{ opacity: [0.85, 0.2, 0.85] }}
+                transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.6 }}
               />
             ))}
           </div>
 
-          {/* Minutes */}
-          <div className="flex flex-col items-center gap-2">
-            <FlipCard digit={mStr[0]} accent={mood.accent} />
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <FlipCard digit={mStr[1]} accent={mood.accent} />
-          </div>
+          <FlipCard digit={mStr[0]} accent={mood.accent} />
+          <FlipCard digit={mStr[1]} accent={mood.accent} />
 
           {/* AM/PM */}
-          <div className="flex flex-col gap-1.5 mb-6">
-            {["AM", "PM"].map((label) => (
-              <div
-                key={label}
-                className="px-2 py-1 rounded text-sm"
-                style={{
-                  fontFamily: "'Share Tech Mono', monospace",
-                  color: (label === "AM") === (hour < 12) ? mood.accent : "rgba(255,255,255,0.18)",
-                  background: (label === "AM") === (hour < 12) ? `${mood.accent}12` : "transparent",
-                  textShadow: (label === "AM") === (hour < 12) ? `0 0 14px ${mood.accent}` : "none",
-                  transition: "all 0.5s",
-                }}
-              >
-                {label}
-              </div>
-            ))}
+          <div className="flex flex-col gap-1 ml-1 sm:ml-2">
+            {["AM", "PM"].map((label) => {
+              const isCurrent = label === ampm;
+              return (
+                <div
+                  key={label}
+                  className={`px-2 py-1 rounded text-xs font-mono tracking-wider transition-colors ${
+                    isCurrent
+                      ? "bg-[#1A1A2E] text-[#C9A84C] font-medium"
+                      : "text-ink-muted"
+                  }`}
+                >
+                  {label}
+                </div>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -383,38 +274,22 @@ export default function MoodClockScene() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-15%" }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-full max-w-[540px] rounded-2xl overflow-hidden"
-          style={{
-            background: "rgba(255,255,255,0.88)",
-            backdropFilter: "blur(24px)",
-            border: "1px solid rgba(255,255,255,0.95)",
-            boxShadow: "0 16px 48px rgba(0,0,0,0.07)",
-          }}
+          transition={{ duration: 0.55, delay: 0.18 }}
+          className="w-full max-w-[600px] rounded-2xl overflow-hidden bg-[#FAF6EE]/90 backdrop-blur-xl border border-[#1A1A2E]/10 shadow-[0_16px_48px_rgba(26,26,46,0.07)]"
         >
-          <div className="flex items-center gap-5 px-7 py-6">
-            {/* Icon */}
-            <motion.div
-              className="flex items-center justify-center rounded-2xl flex-shrink-0 text-2xl"
-              style={{
-                width: 52, height: 52,
-                background: `${mood.accent}18`,
-                transition: "background 1s",
-              }}
-              whileHover={{ rotate: -8, scale: 1.12 }}
-            >
-              {mood.icon}
-            </motion.div>
-
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 p-6 sm:px-7 sm:py-6">
             {/* Text */}
-            <div className="flex-1 min-w-0 pr-4">
-              <p
-                className="font-display font-light text-ink mb-1"
-                style={{ fontSize: "clamp(1.1rem, 2vw, 1.4rem)", transition: "color 0.5s" }}
-              >
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#C9A84C]" />
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-golden-warm">
+                  {mood.label}
+                </span>
+              </div>
+              <h3 className="font-display font-normal text-ink text-xl md:text-2xl mb-1">
                 {mood.headline}
-              </p>
-              <p className="font-body text-ink-soft text-sm leading-relaxed">{mood.sub}</p>
+              </h3>
+              <p className="font-body text-ink-soft text-sm leading-[1.6]">{mood.sub}</p>
             </div>
 
             {/* CTAs */}
@@ -424,50 +299,36 @@ export default function MoodClockScene() {
                   key="cta"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  className="flex flex-col gap-3 flex-shrink-0"
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="flex flex-col sm:items-end gap-2.5 flex-shrink-0"
                 >
-                  <motion.button
+                  <button
+                    type="button"
                     onClick={handleAccept}
-                    whileHover={{ scale: 1.04, y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="btn-premium btn-primary text-white text-sm font-medium tracking-wide glow-button cursor-pointer border-none"
-                    style={{
-                      background: `linear-gradient(135deg, ${mood.accent}, ${mood.accent}cc)`,
-                      boxShadow: `0 8px 20px ${mood.shadow}`,
-                      transition: "background 1s, box-shadow 1s",
-                    }}
+                    className="btn-primary btn-premium min-h-[44px] px-6 py-2.5 text-xs font-body font-medium uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer"
                     aria-label={`${mood.btnText} — mood filter for this time of day`}
                   >
                     {mood.btnText}
-                  </motion.button>
+                  </button>
 
-                  <motion.button
+                  <button
+                    type="button"
                     onClick={handleDecline}
-                    whileHover={{ scale: 1.02 }}
-                    className="btn-premium glass-warm text-ink text-sm font-medium tracking-wide hover:bg-white/40 transition-colors cursor-pointer border-none"
+                    className="btn-premium border border-[#1A1A2E]/15 bg-white/80 text-[#1A1A2E] hover:border-[#9A7420]/50 min-h-[44px] px-5 py-2.5 text-xs font-body font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-colors cursor-pointer"
                   >
-                    I'll choose
-                  </motion.button>
+                    I&rsquo;ll choose
+                  </button>
                 </motion.div>
               ) : (
                 <motion.div
                   key="done"
-                  initial={{ opacity: 0, scale: 0.88 }}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                  className="flex items-center gap-2 flex-shrink-0"
+                  transition={{ duration: 0.25 }}
+                  className="flex items-center gap-2.5 flex-shrink-0"
                 >
-                  <motion.div
-                    className="rounded-full"
-                    style={{ width: 8, height: 8, background: mood.accent }}
-                    animate={{ scale: [1, 1.5, 1] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
-                  />
-                  <span
-                    className="text-[10px] tracking-[0.22em] uppercase"
-                    style={{ color: mood.accent, fontFamily: "var(--font-display)" }}
-                  >
+                  <span className="w-2 h-2 rounded-full bg-[#C9A84C]" />
+                  <span className="text-xs font-body tracking-[0.18em] uppercase text-golden-warm font-medium">
                     {mood.mood} · Scrolling
                   </span>
                 </motion.div>
@@ -481,39 +342,27 @@ export default function MoodClockScene() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="w-full max-w-[540px] mt-6"
+          transition={{ duration: 0.55, delay: 0.35 }}
+          className="w-full max-w-[600px] mt-8"
         >
-          <div className="flex justify-between mb-2.5 text-[9px] tracking-[0.28em] uppercase text-ink-muted">
+          <div className="flex justify-between mb-2.5 text-xs tracking-[0.18em] uppercase text-ink-soft font-mono">
             <span>12 AM</span>
-            <span style={{ color: mood.accent, transition: "color 1s" }}>
+            <span className="text-golden-warm font-medium">
               Now · {mood.label}
             </span>
             <span>11 PM</span>
           </div>
-          <div className="h-[2px] rounded-full overflow-visible relative" style={{ background: "rgba(0,0,0,0.07)" }}>
+          <div className="h-[2px] rounded-full overflow-visible relative bg-[#1A1A2E]/10">
             <motion.div
-              className="h-full rounded-full relative origin-left"
-              style={{
-                background: `linear-gradient(90deg, #e8a838, ${mood.accent})`,
-                transition: "background 1.5s ease",
-              }}
+              className="h-full rounded-full relative origin-left bg-gradient-to-r from-[#9A7420] to-[#C9A84C]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: dayPct / 100 }}
-              transition={{ duration: 1, ease: "easeOut" }}
+              transition={{ duration: 0.9, ease: "easeOut" }}
             >
-              <div
-                className="absolute -right-1 -top-[3px] w-2 h-2 rounded-full"
-                style={{
-                  background: mood.accent,
-                  boxShadow: `0 0 8px ${mood.accent}`,
-                  transition: "background 1s, box-shadow 1s",
-                }}
-              />
+              <div className="absolute -right-1 -top-[3px] w-2 h-2 rounded-full bg-[#C9A84C]" />
             </motion.div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

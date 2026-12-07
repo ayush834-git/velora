@@ -10,6 +10,7 @@ interface Props {
   'data-cursor'?: string;
   variant?: 'gold' | 'ghost';
   disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 export default function MagneticButton({
@@ -18,19 +19,20 @@ export default function MagneticButton({
   onClick,
   variant = 'gold',
   disabled = false,
+  type = 'button',
   ...rest
 }: Props) {
   const ref = useRef<HTMLButtonElement>(null);
-  const x = useSpring(0, { stiffness: 300, damping: 20 });
-  const y = useSpring(0, { stiffness: 300, damping: 20 });
+  const x = useSpring(0, { stiffness: 300, damping: 24 });
+  const y = useSpring(0, { stiffness: 300, damping: 24 });
 
   const onMouseMove = (e: React.MouseEvent) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * 0.35);
-    y.set((e.clientY - cy) * 0.35);
+    x.set((e.clientX - cx) * 0.25);
+    y.set((e.clientY - cy) * 0.25);
   };
 
   const onMouseLeave = () => {
@@ -38,17 +40,21 @@ export default function MagneticButton({
     y.set(0);
   };
 
-  const base = 'relative px-8 py-3 rounded-full font-mono text-xs tracking-widest uppercase overflow-hidden transition-shadow duration-300';
-  const gold = 'bg-[#C9A84C] text-[#1A1A2E] hover:shadow-[0_8px_32px_rgba(201,168,76,0.4)]';
-  const ghost = 'border border-[#1A1A2E] text-[#1A1A2E] hover:border-[#C9A84C] hover:text-[#C9A84C]';
+  const base =
+    'relative inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-full font-body text-xs md:text-[13px] font-medium tracking-[0.14em] uppercase whitespace-nowrap overflow-hidden transition-all duration-300 cursor-pointer';
+  const gold =
+    'bg-[#C9A84C] text-[#1A1A2E] hover:bg-[#d2b35b] hover:shadow-[0_10px_28px_rgba(201,168,76,0.38)]';
+  const ghost =
+    'border border-[#1A1A2E]/25 text-[#1A1A2E] bg-white/55 backdrop-blur-sm hover:border-[#C9A84C] hover:bg-white/85';
 
   return (
     <motion.button
       ref={ref}
+      type={type}
       style={{ x, y }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.97 }}
       onClick={onClick}
       disabled={disabled}
       className={`${base} ${variant === 'gold' ? gold : ghost} ${className}`}

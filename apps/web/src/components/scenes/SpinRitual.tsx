@@ -82,17 +82,20 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
 
   const fallbackMovie = useMemo(() => {
     if (flashPool.length === 0) return null;
-    return flashPool[Math.floor(Math.random() * flashPool.length)] || flashPool[0] || null;
+    return flashPool[0] || null;
   }, [flashPool]);
 
   const startSpin = useCallback(() => {
     if (isSpinning || flashPool.length === 0) return;
 
+    const randomPick =
+      flashPool[Math.floor(Math.random() * flashPool.length)] || fallbackMovie;
+
     setPhase('spinning');
     setIsSpinning(true);
 
-    pendingMovieRef.current = fallbackMovie;
-    const fallbackPosterPath = fallbackMovie ? getPosterPath(fallbackMovie) : null;
+    pendingMovieRef.current = randomPick;
+    const fallbackPosterPath = randomPick ? getPosterPath(randomPick) : null;
     setSequencePoster(
       fallbackPosterPath ? getImageUrl(fallbackPosterPath, IMAGE_SIZES.poster.large) : undefined
     );
@@ -109,7 +112,7 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
       .catch((error) => {
         console.error('Spin API request failed', error);
       });
-  }, [fallbackMovie, flashPool.length, isSpinning, spinFilters]);
+  }, [fallbackMovie, flashPool, isSpinning, spinFilters]);
 
   const onSequenceComplete = useCallback(() => {
     const selected = pendingMovieRef.current || fallbackMovie;
@@ -133,9 +136,7 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
   }, []);
 
   return (
-    <section id="spin" className="scene relative py-28 md:py-36 flex items-center justify-center">
-      <div className="absolute inset-0 bg-gradient-to-b from-cream via-cream-warm to-cream" />
-
+    <section id="spin" className="scene relative py-20 md:py-28 flex items-center justify-center">
       <div className="relative z-10 w-full max-w-7xl mx-auto text-center px-6 md:px-12 lg:px-16">
         <AnimatePresence mode="wait">
           {(phase === 'idle' || phase === 'spinning') && (
@@ -150,14 +151,14 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.08, duration: 0.35 }}
-                className="font-display text-xs tracking-[0.4em] uppercase text-golden-warm/75 mb-4 block"
+                className="velora-eyebrow mb-3"
               >
                 The Ritual
               </motion.span>
 
               <AnimatedText
                 text="One click. One film."
-                className="font-display font-extralight text-ink mb-6"
+                className="velora-section-title font-display font-light text-ink mb-6"
                 style={{ fontSize: 'var(--text-headline)' }}
                 delay={0.08}
                 stagger={0.03}
@@ -183,9 +184,9 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
 
               <motion.p
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.58 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 0.2, duration: 0.3 }}
-                className="text-ink-muted text-sm mt-4 italic"
+                className="text-ink-soft text-sm mt-4 italic"
               >
                 One click. One film. No paradox of choice.
               </motion.p>
@@ -194,9 +195,9 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
                 <motion.p
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-[10px] tracking-[0.32em] uppercase text-golden-warm mt-3"
+                  className="text-xs tracking-[0.22em] uppercase text-golden-warm font-medium mt-3"
                 >
-                  {activeFilterLabels.join('  |  ')}
+                  {activeFilterLabels.join('  ·  ')}
                 </motion.p>
               )}
             </motion.div>

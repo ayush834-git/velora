@@ -2,10 +2,11 @@
 
 import { useEffect, useState, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useSearchParams, useRouter } from "next/navigation";
 import FilmCard from "@/components/FilmCard";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { DEMO_MOVIES } from "@/lib/constants";
 
 type TmdbMovie = {
   id: number;
@@ -72,22 +73,25 @@ function ScrollButton({
 }
 
 function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
-  const [movies, setMovies] = useState<TmdbMovie[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const rowRef = useRef<HTMLElement>(null);
-  const isInView = useInView(rowRef, { once: true, margin: "200px" });
+  const [movies, setMovies] = useState<TmdbMovie[]>(() =>
+    DEMO_MOVIES.filter((m) => (m.genre_ids as readonly number[]).includes(genre.id))
+  );
+  const [isLoading, setIsLoading] = useState(
+    () => DEMO_MOVIES.filter((m) => (m.genre_ids as readonly number[]).includes(genre.id)).length === 0
+  );
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isInView) return;
+    let active = true;
 
     const fetchGenre = async () => {
       try {
-        const startPage = Math.floor(Math.random() * 3) + 1;
         const [res1, res2] = await Promise.all([
-          fetch(`/api/tmdb?action=discover&genres=${genre.id}&page=${startPage}`),
-          fetch(`/api/tmdb?action=discover&genres=${genre.id}&page=${startPage + 1}`),
+          fetch(`/api/tmdb?action=discover&genres=${genre.id}&page=1`),
+          fetch(`/api/tmdb?action=discover&genres=${genre.id}&page=2`),
         ]);
+
+        if (!active) return;
 
         const [data1, data2] = await Promise.all([
           res1.ok ? res1.json() : { results: [] },
@@ -106,16 +110,21 @@ function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
           return true;
         });
 
-        setMovies(deduped);
+        if (deduped.length > 0) {
+          setMovies(deduped);
+        }
       } catch {
-        setMovies([]);
+        // Keep seeded demo collection when TMDB token is unavailable locally
       } finally {
-        setIsLoading(false);
+        if (active) setIsLoading(false);
       }
     };
 
     fetchGenre();
-  }, [genre.id, isInView]);
+    return () => {
+      active = false;
+    };
+  }, [genre.id]);
 
   const scroll = useCallback((direction: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -127,38 +136,41 @@ function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
     });
   }, []);
 
+  if (!isLoading && movies.length === 0) {
+    return null;
+  }
+
   return (
-    <section ref={rowRef} className="mb-16 md:mb-20 relative z-10">
-      {/* Sticky Section Header */}
-      <div className="sticky top-[61px] z-30 bg-cream/95 backdrop-blur-md border-b border-ink/8 py-3.5 px-6 md:px-12 lg:px-16 flex items-center justify-between mb-8 shadow-[0_4px_12px_rgba(0,0,0,0.02)] max-w-7xl mx-auto">
-        <div className="flex items-baseline gap-3">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-golden-warm font-display font-medium">
+    <section className="mb-14 md:mb-18 relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      {/* Row Section Header */}
+      <div className="border-b border-ink/10 pb-3.5 flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-baseline flex-wrap gap-2.5">
+          <span className="text-xs uppercase tracking-[0.22em] text-golden-warm font-mono font-medium">
             Genre Collection
           </span>
-          <span className="text-ink/30">•</span>
+          <span className="text-ink/30" aria-hidden="true">·</span>
           <h2
-            className="font-display font-extralight text-2xl md:text-3xl text-ink tracking-tight"
+            className="font-display font-light text-2xl md:text-3xl text-ink tracking-tight"
             style={{ letterSpacing: "-0.02em" }}
           >
             {genre.name}
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <ScrollButton direction="left" onClick={() => scroll("left")} />
           <ScrollButton direction="right" onClick={() => scroll("right")} />
         </div>
       </div>
 
       {/* Carousel Wrapper */}
-      <div className="relative group/row">
-        {/* Subtle Edge Gradients */}
-        <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-cream via-cream/80 to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-cream via-cream/80 to-transparent z-20 pointer-events-none" />
-
+      <div className="relative">
         <div
           ref={scrollRef}
-          className="flex gap-6 px-6 md:px-12 overflow-x-auto pt-2 pb-8 scroll-smooth relative z-10 custom-scrollbar"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          className="flex gap-5 md:gap-6 overflow-x-auto hide-scrollbar pt-2 pb-6 pr-8 scroll-smooth relative z-10"
+          style={{
+            maskImage: "linear-gradient(to right, black, black 94%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, black, black 94%, transparent)",
+          }}
         >
           {isLoading && Array.from({ length: 10 }).map((_, i) => <SkeletonCard key={`skel-${i}`} />)}
 
@@ -172,7 +184,7 @@ function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: Math.min(i * 0.03, 0.3), ease: [0.16, 1, 0.3, 1] }}
-                className="flex-shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-golden/50 rounded-[14px] block"
+                className="flex-shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-[#9A7420] rounded-2xl block"
               >
                 <FilmCard
                   film={{
@@ -183,13 +195,13 @@ function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
                     poster_path: movie.poster_path || "",
                     original_language: movie.original_language || "en",
                   }}
-                  style={{ width: 220, height: 330 }}
+                  style={{ width: 210, height: 315 }}
                 />
               </motion.a>
             ))}
 
           {!isLoading && movies.length === 0 && (
-            <div className="w-full text-center py-12 text-ink-soft/60 font-body text-sm">
+            <div className="w-full text-center py-10 text-ink-soft font-body text-sm">
               No films found in this collection.
             </div>
           )}
@@ -211,49 +223,50 @@ function BrowseContent() {
     : GENRE_ROWS;
 
   return (
-    <main className="min-h-screen bg-cream isolate flex flex-col justify-between">
-      <div>
-        {/* Main Sticky Header */}
-        <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur-xl border-b border-ink/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-4 flex items-center justify-between">
-            <Link
-              href="/"
-              className="font-display text-xs md:text-sm tracking-[0.4em] uppercase text-ink hover:text-golden transition-colors"
-            >
-              Back to VELORA
-            </Link>
+    <div className="min-h-screen bg-cream isolate flex flex-col justify-between">
+      {/* Main Sticky Header */}
+      <header className="sticky top-0 z-50 bg-cream/92 backdrop-blur-xl border-b border-ink/8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-3.5 flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center min-h-[44px] font-display text-xs md:text-sm tracking-[0.22em] uppercase text-ink hover:text-golden-warm transition-colors whitespace-nowrap"
+          >
+            <span className="sm:hidden">← VELORA</span>
+            <span className="hidden sm:inline">← Back to VELORA</span>
+          </Link>
 
-            <h1 className="font-display font-extralight text-lg md:text-xl tracking-tight text-ink" style={{ letterSpacing: "-0.01em" }}>
-              {mood ? "Curated Selection" : "Browse Films"}
-            </h1>
+          <h1 className="hidden sm:block font-display font-light text-lg md:text-xl tracking-tight text-ink">
+            {mood ? "Curated Selection" : "Browse Films"}
+          </h1>
 
-            <MagneticButton
-              onClick={() => router.push("/#spin")}
-              className="font-display text-xs tracking-[0.12em] uppercase px-5 py-2.5"
-              data-cursor="SPIN"
-            >
-              Spin Now
-            </MagneticButton>
-          </div>
-        </header>
+          <MagneticButton
+            onClick={() => router.push("/#spin")}
+            className="btn-primary !px-5 !py-2.5"
+            data-cursor="SPIN"
+          >
+            Spin Now
+          </MagneticButton>
+        </div>
+      </header>
 
-        {/* Hero Section (Optimized Spacing: reduced by 30%) */}
-        <section className="relative py-12 md:py-16 text-center px-6 max-w-3xl mx-auto">
+      <main id="main-content" className="flex-1">
+        {/* Hero Section */}
+        <section className="relative py-14 md:py-20 text-center px-6 md:px-12 lg:px-16 max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="font-display text-[10px] md:text-xs tracking-[0.45em] uppercase text-golden-warm font-medium block mb-3">
+            <span className="velora-eyebrow mb-4">
               {mood ? "Tailored for you" : "Cinema Library"}
             </span>
             <h2
-              className="font-display font-extralight text-ink leading-[1.02] capitalize tracking-tight"
-              style={{ fontSize: "clamp(2.25rem, 5vw, 4.25rem)", letterSpacing: "-0.025em" }}
+              className="velora-section-title font-display font-light text-ink capitalize"
+              style={{ fontSize: "var(--text-headline)" }}
             >
               {mood ? `${mood.replace("-", " ")} Collection` : "Explore by Genre"}
             </h2>
-            <p className="mt-4 text-ink-soft/75 font-body max-w-lg mx-auto leading-relaxed text-balance text-[15px]">
+            <p className="mt-5 text-ink-soft font-body max-w-lg mx-auto leading-[1.7] text-base">
               {mood
                 ? "Discover films that match your exact craving right now. A handpicked selection for your mood."
                 : "Dive into curated collections across every genre. Discover your next favorite film from timeless masterpieces to hidden gems."}
@@ -262,23 +275,25 @@ function BrowseContent() {
         </section>
 
         {/* Genre Collections */}
-        <div className="max-w-[1400px] mx-auto pb-16">
+        <div className="pb-16">
           {displayGenres.map((genre) => (
             <GenreRow key={genre.id} genre={genre} />
           ))}
           {displayGenres.length === 0 && (
-            <div className="text-center py-20 text-ink-soft font-body">No genres found for this selection.</div>
+            <div className="text-center py-20 text-ink-soft font-body">
+              No genres found for this selection.
+            </div>
           )}
         </div>
-      </div>
+      </main>
 
       {/* Editorial Footer */}
-      <footer className="border-t border-ink/8 py-8 text-center bg-cream-warm/20">
-        <p className="text-ink-muted text-xs tracking-[0.16em] uppercase font-display">
+      <footer className="border-t border-ink/10 py-8 text-center bg-cream-warm/25 px-6">
+        <p className="text-ink-soft text-xs tracking-[0.18em] uppercase font-mono">
           Powered by TMDB · VELORA
         </p>
       </footer>
-    </main>
+    </div>
   );
 }
 

@@ -18,42 +18,43 @@ export default function GridScene({
   hasError = false,
 }: GridSceneProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-10%" });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.05 });
   const skeletonCount = 8;
 
   return (
     <section
       ref={sectionRef}
-      className="scene relative py-28 md:py-36"
+      className="scene relative py-20 md:py-28"
       id="grid"
     >
-
       {/* Section heading */}
-      <div className="relative z-10 px-6 md:px-12 lg:px-16 mb-14 max-w-7xl mx-auto">
+      <div className="relative z-10 px-6 md:px-12 lg:px-16 mb-10 md:mb-12 max-w-7xl mx-auto">
         <motion.span
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 1 }}
-          className="font-display text-xs tracking-[0.4em] uppercase text-golden-warm/60 mb-3 block"
+          transition={{ duration: 0.6 }}
+          className="velora-eyebrow mb-3"
         >
           More Films
         </motion.span>
         <AnimatedText
           text="Continue Exploring"
-          className="font-display font-extralight text-ink"
-          style={{ fontSize: "var(--text-subheadline)" }}
+          className="velora-section-title font-display font-light text-ink"
+          style={{ fontSize: "var(--text-headline)" }}
           splitBy="words"
           as="h2"
         />
       </div>
 
       {/* Horizontal scroll */}
-      <div className="relative z-10">
-        {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-cream to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-cream to-transparent z-20 pointer-events-none" />
-
-        <div className="scroll-container flex gap-5 md:gap-7 px-10 md:px-16 overflow-x-auto py-4 snap-x snap-mandatory">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+        <div
+          className="scroll-container flex gap-5 md:gap-7 overflow-x-auto hide-scrollbar py-4 pr-8 snap-x snap-mandatory"
+          style={{
+            maskImage: "linear-gradient(to right, black, black 94%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, black, black 94%, transparent)",
+          }}
+        >
           {isLoading &&
             Array.from({ length: skeletonCount }).map((_, i) => {
               const isLarger = i % 3 === 1;
@@ -92,8 +93,8 @@ export default function GridScene({
                   initial={{ opacity: 0, y: 40 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{
-                    duration: 0.8,
-                    delay: i * 0.08,
+                    duration: 0.42,
+                    delay: Math.min(i * 0.03, 0.15),
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className="snap-center flex-shrink-0"
@@ -103,7 +104,7 @@ export default function GridScene({
                     width={isLarger ? 260 : 220}
                     height={isLarger ? 390 : 330}
                     showInfo={true}
-                    preferBackdrop={true}
+                    preferBackdrop={false}
                   />
                 </motion.div>
               );

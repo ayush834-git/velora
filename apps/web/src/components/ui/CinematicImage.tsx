@@ -90,7 +90,6 @@ export default function CinematicImage({
           alt={alt}
           fill
           sizes="(max-width:1200px) 33vw, 260px"
-          quality={95}
           placeholder={blurSrc ? "blur" : "empty"}
           blurDataURL={blurSrc}
           className={`object-cover transition-opacity duration-700 ${
@@ -99,7 +98,6 @@ export default function CinematicImage({
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           priority={priority}
-          unoptimized={true}
         />
       ) : (
         <Image
@@ -108,7 +106,6 @@ export default function CinematicImage({
           width={width || 300}
           height={height || 450}
           sizes="(max-width:1200px) 33vw, 260px"
-          quality={95}
           placeholder={blurSrc ? "blur" : "empty"}
           blurDataURL={blurSrc}
           className={`object-cover transition-opacity duration-700 ${
@@ -117,7 +114,6 @@ export default function CinematicImage({
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           priority={priority}
-          unoptimized={true}
         />
       )}
     </div>

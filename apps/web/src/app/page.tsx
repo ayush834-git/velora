@@ -141,10 +141,10 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="app-shell relative">
+    <div className="app-shell relative">
       <Navbar />
 
-      <div className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <HeroScene />
         <MarqueeScene />
         <MoodClockScene />
@@ -164,9 +164,9 @@ export default function Home() {
             hasError={Boolean(moviesError)}
           />
         </LayoutGroup>
+      </main>
 
-        <FooterScene />
-      </div>
-    </main>
+      <FooterScene />
+    </div>
   );
 }

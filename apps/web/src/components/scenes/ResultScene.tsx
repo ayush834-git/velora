@@ -108,18 +108,18 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
   }, [filters, movie?.id, movie?.release_date, movie?.title]);
 
   return (
-    <section ref={sectionRef} id="movie-banner" className="scene relative py-28 md:py-36 flex items-center overflow-hidden">
+    <section ref={sectionRef} id="movie-banner" className="scene relative py-20 md:py-28 flex items-center overflow-hidden bg-[#0D0D1A]">
       <div id="result" className="absolute top-0 left-0 h-px w-px" />
 
       {/* Cinematic Backdrop Image & Overlay */}
       {backdropSrc && (
         <motion.div
           className="absolute inset-0 z-0 origin-center"
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={isInView && movie ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.04 }}
+          initial={{ opacity: 0, scale: 1.03 }}
+          animate={isInView && movie ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.03 }}
           transition={{
-            opacity: { duration: 0.7, ease: "easeOut" },
-            scale: { duration: 1.4, delay: 0.2, ease: "easeOut" },
+            opacity: { duration: 0.65, ease: "easeOut" },
+            scale: { duration: 1.2, delay: 0.15, ease: "easeOut" },
           }}
         >
           <Image
@@ -127,37 +127,35 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
             alt=""
             fill
             priority
-            quality={95}
             sizes="100vw"
             placeholder={backdropBlur ? "blur" : "empty"}
             blurDataURL={backdropBlur}
-            className="object-cover blur-[6px] saturate-[1.2] brightness-[0.38]"
+            className="object-cover blur-[6px] saturate-[1.15] brightness-[0.35]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0915] via-[#0A0915]/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0915]/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A] via-[#0D0D1A]/65 to-[#0D0D1A]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D1A]/85 via-[#0D0D1A]/35 to-transparent" />
           <div className="absolute inset-0 z-0 velora-grain-local" />
         </motion.div>
       )}
 
       {/* Main Content Card */}
       <motion.div
-        className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-20"
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16"
         animate={{ opacity: isTransitioning ? 0.45 : 1 }}
         transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr] gap-10 md:gap-14 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] gap-10 md:gap-14 lg:gap-16 items-center">
           {/* Film Poster Card */}
           <motion.div
-            initial={{ opacity: 0, x: -30, rotateY: -6 }}
-            animate={isInView && movie ? { opacity: 1, x: 0, rotateY: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            style={{ perspective: 1000 }}
+            initial={{ opacity: 0, x: -20 }}
+            animate={isInView && movie ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="flex justify-center md:justify-start"
           >
             <motion.div
-              whileHover={{ rotateY: 4, scale: 1.02 }}
+              whileHover={{ y: -4 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="relative w-60 h-[22.5rem] md:w-72 md:h-[27rem] lg:w-80 lg:h-[30rem] rounded-2xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.7),0_0_0_1px_rgba(245,240,232,0.1)]"
+              className="relative w-60 h-[22.5rem] md:w-72 md:h-[27rem] lg:w-80 lg:h-[30rem] rounded-2xl overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.65),0_0_0_1px_rgba(245,240,232,0.12)]"
             >
               {posterSrc ? (
                 <Image
@@ -165,24 +163,23 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                   alt={movie?.title ?? "Poster"}
                   fill
                   priority
-                  quality={95}
-                  sizes="(max-width:1200px) 33vw, 340px"
+                  sizes="(max-width: 768px) 60vw, (max-width: 1024px) 36vw, 320px"
                   placeholder={posterBlur ? "blur" : "empty"}
                   blurDataURL={posterBlur}
                   className="object-cover"
                 />
               ) : (
-                <div className="h-full w-full bg-cream-warm/30" />
+                <div className="h-full w-full bg-cream-warm/20" />
               )}
 
               <div className="absolute top-0 right-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#F5F0E8]/25 to-transparent" />
 
               {/* Rating Badge */}
               <motion.div
-                initial={{ scale: 0.85, opacity: 0 }}
+                initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.35, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute top-3.5 right-3.5 h-12 w-12 rounded-full bg-[#e8a838] border border-[#F5F0E8]/30 text-[#1a1829] flex items-center justify-center text-sm font-semibold shadow-xl"
+                transition={{ duration: 0.35, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute top-3.5 right-3.5 h-11 w-11 rounded-full bg-[#C9A84C] border border-[#F5F0E8]/30 text-[#1A1A2E] flex items-center justify-center text-sm font-semibold shadow-lg font-mono"
               >
                 {(movie?.vote_average ?? 0).toFixed(1)}
               </motion.div>
@@ -192,73 +189,69 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
           </motion.div>
 
           {/* Film Details */}
-          <div className="space-y-6 text-center md:text-left">
+          <div className="space-y-5 text-center md:text-left">
             {/* Header Badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={isInView && movie ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: 0.4 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#e8a838]/15 border border-[#e8a838]/30 text-[#e8a838] text-[11px] font-display uppercase tracking-[0.25em]"
+              transition={{ duration: 0.4, delay: 0.3 }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C9A84C]/15 border border-[#C9A84C]/35 text-[#D8B968] text-xs font-mono uppercase tracking-[0.2em]"
             >
               <span>✦ Chosen Recommendation</span>
             </motion.div>
 
             {/* Title */}
             <h2
-              className="text-[#F5F0E8] relative overflow-hidden flex flex-wrap justify-center md:justify-start"
+              className="text-[#F5F0E8] pb-[0.06em]"
               style={{
                 fontFamily: "var(--font-accent), serif",
                 fontWeight: 500,
                 letterSpacing: "-0.02em",
                 lineHeight: 1.08,
-                fontSize: "clamp(2.25rem, 4.5vw, 4rem)",
+                fontSize: "clamp(2.2rem, 4.2vw, 3.75rem)",
               }}
             >
-              <motion.div
+              <motion.span
+                className="inline-block"
                 initial={{ opacity: 0, y: 12 }}
                 animate={isInView && movie ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
               >
                 {movie?.title ?? "Loading Film"}
-              </motion.div>
+              </motion.span>
             </h2>
 
             {/* Metadata Line */}
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={isInView && movie ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: 0.6 }}
-              className="text-[#F5F0E8]/70 uppercase text-xs tracking-[0.14em] font-display flex items-center justify-center md:justify-start gap-2.5"
+              transition={{ duration: 0.4, delay: 0.45 }}
+              className="text-[#F5F0E8]/75 uppercase text-xs tracking-[0.16em] font-mono flex items-center justify-center md:justify-start gap-2.5"
             >
               <span>{movie?.release_date?.slice(0, 4) ?? "----"}</span>
-              <span className="text-[#F5F0E8]/30">•</span>
+              <span className="text-[#F5F0E8]/35">•</span>
               <span>★ {(movie?.vote_average ?? 0).toFixed(1)}</span>
-              <span className="text-[#F5F0E8]/30">•</span>
+              <span className="text-[#F5F0E8]/35">•</span>
               <span>{movie?.original_language?.toUpperCase() ?? "--"}</span>
             </motion.div>
 
             {/* Overview */}
-            <div className="text-[#F5F0E8]/85 leading-[1.8] max-w-[560px] mx-auto md:mx-0 font-body text-[15px]">
-              {(movie?.overview ?? "Preparing your next cinematic pick...").split(" ").map((word, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  animate={isInView && movie ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.35, delay: 0.7 + i * 0.015 }}
-                  style={{ display: "inline-block" }}
-                >
-                  {word}&nbsp;
-                </motion.span>
-              ))}
-            </div>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={isInView && movie ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.52 }}
+              className="text-[#F5F0E8]/85 leading-[1.7] max-w-[560px] mx-auto md:mx-0 font-body text-base"
+            >
+              {movie?.overview ?? "Preparing your next cinematic pick..."}
+            </motion.p>
 
             {/* AI Rationale Quote */}
             {aiReason && (
               <motion.div
                 initial={{ opacity: 0, x: -8 }}
                 animate={isInView && movie ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.9 }}
-                className="max-w-[560px] mx-auto md:mx-0 mt-4 pl-5 border-l-2 border-[#e8a838] relative"
+                transition={{ duration: 0.5, delay: 0.65 }}
+                className="max-w-[560px] mx-auto md:mx-0 mt-4 pl-5 border-l-2 border-[#C9A84C] relative"
               >
                 <p className="text-[#F5F0E8]/90 font-accent italic text-[1.05rem] leading-relaxed tracking-wide">
                   &ldquo;{aiReasonChars.map((char, i) => (
@@ -266,7 +259,7 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                       key={i}
                       initial={{ opacity: 0 }}
                       animate={isInView ? { opacity: 1 } : {}}
-                      transition={{ duration: 0.08, delay: 0.9 + i * 0.012 }}
+                      transition={{ duration: 0.08, delay: 0.65 + i * 0.01 }}
                     >
                       {char}
                     </motion.span>
@@ -279,10 +272,10 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={isInView && movie ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 1.1 }}
-              className="pt-2"
+              transition={{ duration: 0.5, delay: 0.72 }}
+              className="pt-3"
             >
-              <div className="flex items-center flex-wrap justify-center md:justify-start gap-4">
+              <div className="flex items-center flex-wrap justify-center md:justify-start gap-3.5">
                 <GlowButton
                   variant="primary"
                   onClick={() => {
@@ -297,7 +290,7 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                   <GlowButton
                     variant="ghost"
                     onClick={() => openTrailer(trailerKey)}
-                    className="!border !border-[#F5F0E8]/30 !text-[#F5F0E8] hover:!border-[#e8a838]/60 hover:!bg-[#F5F0E8]/10"
+                    className="!border !border-[#F5F0E8]/30 !text-[#F5F0E8] hover:!border-[#C9A84C]/70 hover:!bg-[#F5F0E8]/10"
                     data-cursor="PLAY"
                   >
                     Play Trailer
@@ -309,7 +302,7 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                     href={`https://www.themoviedb.org/movie/${movie.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-11 px-6 rounded-full bg-transparent border border-[#F5F0E8]/20 text-[#F5F0E8]/75 text-xs tracking-[0.05em] uppercase font-display hover:bg-[#F5F0E8]/10 hover:text-[#F5F0E8] transition-all duration-300"
+                    className="inline-flex items-center justify-center min-h-[44px] px-7 py-3 rounded-full bg-transparent border border-[#F5F0E8]/25 text-[#F5F0E8]/85 text-xs tracking-[0.14em] uppercase font-body font-medium hover:bg-[#F5F0E8]/10 hover:text-[#F5F0E8] transition-colors whitespace-nowrap"
                   >
                     View on TMDB
                   </a>
@@ -319,17 +312,17 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
               {/* Streaming Providers */}
               {watchProviders.length > 0 && (
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-6">
-                  <span className="text-[#F5F0E8]/50 text-xs uppercase tracking-[0.14em] font-display font-medium">
+                  <span className="text-[#F5F0E8]/70 text-xs uppercase tracking-[0.16em] font-mono">
                     Available on
                   </span>
                   {watchProviders.map((provider, i) =>
                     provider.logo_path ? (
                       <motion.div
                         key={provider.provider_id}
-                        initial={{ opacity: 0, scale: 0.85 }}
+                        initial={{ opacity: 0, scale: 0.9 }}
                         animate={isInView && movie ? { opacity: 1, scale: 1 } : {}}
-                        transition={{ duration: 0.3, delay: 1.2 + i * 0.08 }}
-                        className="h-8 w-8 rounded-lg overflow-hidden bg-[#F5F0E8]/10 ring-1 ring-[#F5F0E8]/20 hover:ring-[#e8a838]/60 transition-all duration-200 grayscale hover:grayscale-0 shadow-sm"
+                        transition={{ duration: 0.3, delay: 0.8 + i * 0.06 }}
+                        className="h-8 w-8 rounded-lg overflow-hidden bg-[#F5F0E8]/10 ring-1 ring-[#F5F0E8]/25 hover:ring-[#C9A84C] transition-all duration-200 shadow-sm"
                         title={provider.provider_name}
                       >
                         <Image
@@ -341,7 +334,7 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                         />
                       </motion.div>
                     ) : (
-                      <span key={provider.provider_id} className="text-[#F5F0E8]/60 text-xs px-2.5 py-1 bg-[#F5F0E8]/8 rounded-md font-display">
+                      <span key={provider.provider_id} className="text-[#F5F0E8]/75 text-xs px-2.5 py-1 bg-[#F5F0E8]/10 rounded-md font-body">
                         {provider.provider_name}
                       </span>
                     )
