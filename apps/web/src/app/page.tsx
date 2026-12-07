@@ -7,9 +7,7 @@ import HeroScene from "@/components/scenes/HeroScene";
 import MarqueeScene from "@/components/scenes/MarqueeScene";
 import MoodClockScene from "@/components/scenes/MoodClockScene";
 import ManifestoScene from "@/components/scenes/ManifestoScene";
-import HowItWorksScene from "@/components/scenes/HowItWorksScene";
 import CuratedScene from "@/components/scenes/CuratedScene";
-import DirectorPicksScene from "@/components/scenes/DirectorPicksScene";
 import SpinRitual from "@/components/scenes/SpinRitual";
 import ResultScene from "@/components/scenes/ResultScene";
 import GridScene from "@/components/scenes/GridScene";
@@ -147,17 +145,15 @@ export default function Home() {
       <main id="main-content" className="relative z-10">
         <HeroScene />
         <MarqueeScene />
-        <MoodClockScene />
-        <ManifestoScene />
-        <HowItWorksScene />
 
         <LayoutGroup id="velora-shared-layout">
           <CuratedScene movies={baseMovies} onMoodSelect={handleMoodSelect} />
-          <DirectorPicksScene movies={baseMovies} />
           <SpinRitual movies={baseMovies} onResult={handleSpinResult} />
           {chosenMovie && (
             <ResultScene movie={chosenMovie} isTransitioning={isBannerTransitioning} onSpinAgain={handleSpinAgain} />
           )}
+          <MoodClockScene />
+          <ManifestoScene />
           <GridScene
             movies={exploringMovies}
             isLoading={isLoadingMovies}

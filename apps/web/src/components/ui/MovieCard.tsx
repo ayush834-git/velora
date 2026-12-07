@@ -12,6 +12,7 @@ interface MovieCardProps {
   className?: string;
   showInfo?: boolean;
   preferBackdrop?: boolean;
+  isEssential?: boolean;
   onClick?: () => void;
 }
 
@@ -22,6 +23,7 @@ export default function MovieCard({
   className = "",
   showInfo = true,
   preferBackdrop = false,
+  isEssential = false,
   onClick,
 }: MovieCardProps) {
   const posterPath = preferBackdrop
@@ -49,13 +51,26 @@ export default function MovieCard({
       }}
       data-cursor-hover
     >
-      <CinematicImage
-        path={posterPath}
-        alt={movie.title}
-        type="poster"
-        fill
-        className="rounded-2xl"
+      <div className="h-full w-full saturate-[0.78] contrast-[0.98] sepia-[0.06] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:saturate-100 group-hover:contrast-100 group-hover:sepia-0">
+        <CinematicImage
+          path={posterPath}
+          alt={movie.title}
+          type="poster"
+          fill
+          className="rounded-2xl"
+        />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 rounded-2xl bg-[#F5F0E8]/[0.08] mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0"
       />
+
+      {isEssential && (
+        <span className="absolute top-3 right-3 z-25 px-2.5 py-1 rounded-full bg-[#C9A84C]/92 text-[#1A1A2E] text-[10px] font-mono font-normal tracking-[0.16em] uppercase shadow-sm">
+          Essential
+        </span>
+      )}
 
       <div className="absolute inset-0 z-20 rounded-2xl bg-gradient-to-t from-ink/75 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 

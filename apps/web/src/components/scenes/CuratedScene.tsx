@@ -58,7 +58,7 @@ function MoodCard({
               alt=""
               fill
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 32vw"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+              className="object-cover saturate-[0.72] contrast-[1.03] brightness-[0.82] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035] group-hover:saturate-100 group-hover:brightness-[0.94]"
               onError={() => setImgError(true)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A]/90 via-[#0D0D1A]/35 to-[#0D0D1A]/15" />

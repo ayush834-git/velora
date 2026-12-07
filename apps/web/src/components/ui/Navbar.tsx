@@ -130,6 +130,7 @@ export default function Navbar() {
             <FilterPanel />
 
             <MagneticButton
+              variant={scrolled ? 'gold' : 'ghost'}
               onClick={() => scrollToSection('spin')}
               className={`velora-roll-trigger btn-premium !px-4 sm:!px-6 !py-2 sm:!py-2.5 text-[11px] sm:text-xs uppercase font-normal tracking-[0.14em] sm:tracking-[0.16em] border border-[#9A7420]/30 text-[#1A1A2E] ${activeFilters.length > 0 ? 'ring-1 ring-[#C9A84C]/55 shadow-[0_0_24px_rgba(201,168,76,0.28)]' : ''}`}
               data-cursor="SPIN"

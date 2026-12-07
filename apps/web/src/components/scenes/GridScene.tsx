@@ -5,6 +5,8 @@ import MovieCard from "@/components/ui/MovieCard";
 import BlurMaskText from "@/components/motion/BlurMaskText";
 import HairlineRule from "@/components/motion/HairlineRule";
 
+const ESSENTIAL_IDS = [27205, 155, 278, 129, 496243, 680, 120, 603, 550, 13, 157336, 244786];
+
 interface GridSceneProps {
   movies: Movie[];
   isLoading?: boolean;
@@ -25,8 +27,11 @@ export default function GridScene({
     >
       {/* Section heading */}
       <div className="relative z-10 px-6 md:px-12 lg:px-16 mb-10 md:mb-12 max-w-7xl mx-auto">
+        <span className="font-script text-[18px] text-[#7A5913] block mb-1">
+          hand-picked repertoire
+        </span>
         <span className="velora-eyebrow mb-3 block">
-          More Films
+          Essential Cinema
         </span>
         <BlurMaskText
           text="Continue Exploring"
@@ -84,6 +89,7 @@ export default function GridScene({
                     height={isLarger ? 390 : 330}
                     showInfo={true}
                     preferBackdrop={false}
+                    isEssential={ESSENTIAL_IDS.includes(movie.id)}
                   />
                 </div>
               );
