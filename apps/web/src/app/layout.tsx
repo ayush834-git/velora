@@ -6,6 +6,7 @@ import VeloraScrollBackground from "@/components/VeloraScrollBackground";
 import VeloraCursor from "@/components/VeloraCursor";
 import WatchlistDrawer from "@/components/WatchlistDrawer";
 import { TrailerProvider } from "@/context/TrailerContext";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "VELORA - Today, Fate Chooses Your Film",
@@ -42,6 +43,7 @@ export default function RootLayout({
           <WatchlistDrawer />
         </TrailerProvider>
         <div className="velora-grain" aria-hidden="true" />
+        <Analytics />
       </body>
     </html>
   );
