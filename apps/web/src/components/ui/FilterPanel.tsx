@@ -1,8 +1,10 @@
 "use client";
 
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useMemo, useRef, useState, useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useFilters, FiltersState } from "@/context/FilterContext";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import MagneticButton from "./MagneticButton";
 import SlidingCounter from "@/components/motion/SlidingCounter";
 
@@ -58,9 +60,15 @@ function getEstimatedFilmCount(filters: FiltersState): number {
 
 export default function FilterPanel() {
   const [isOpen, setIsOpen] = useState(false);
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const { filters, setFilter, clearFilters } = useFilters();
+  useScrollLock(isOpen);
 
   const activeFilterList = useMemo(() => {
     const list: string[] = [];
@@ -141,33 +149,36 @@ export default function FilterPanel() {
         </span>
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Backdrop blur overlay */}
-            <motion.div
-              className="fixed inset-0 z-[60] bg-[#1A1A2E]/45 backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setIsOpen(false)}
-            />
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {isOpen && (
+              <>
+                {/* Backdrop blur overlay */}
+                <motion.div
+                  className="fixed inset-0 z-[4500] bg-[#1A1A2E]/45 backdrop-blur-sm"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setIsOpen(false)}
+                />
 
-            {/* Editorial Control Panel */}
-            <motion.aside
-              ref={panelRef}
-              initial={{ opacity: 0, scale: 0.97, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed z-[70] right-4 md:right-10 top-20 h-[82vh] max-h-[800px]
-                w-[calc(100%-2rem)] md:w-full max-w-[520px] border border-[#1A1A2E]/12 rounded-[24px]
-                bg-[#FAF6EE]/96 backdrop-blur-[28px] flex flex-col overflow-hidden
-                shadow-[0_32px_90px_rgba(26,26,46,0.22)]"
-              role="dialog"
-              aria-label="Filter options"
-            >
+                {/* Editorial Control Panel */}
+                <motion.aside
+                  ref={panelRef}
+                  data-lenis-prevent
+                  initial={{ opacity: 0, scale: 0.97, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97, y: 12 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="fixed z-[4510] right-4 md:right-10 top-20 h-[82vh] max-h-[800px] min-h-0
+                    w-[calc(100%-2rem)] md:w-full max-w-[520px] border border-[#1A1A2E]/12 rounded-[24px]
+                    bg-[#FAF6EE]/96 backdrop-blur-[28px] flex flex-col overflow-hidden
+                    shadow-[0_32px_90px_rgba(26,26,46,0.22)]"
+                  role="dialog"
+                  aria-label="Filter options"
+                >
               {/* Header section */}
               <div className="p-6 sm:p-8 pb-5 relative z-30 border-b border-[#1A1A2E]/8 bg-[#FAF6EE]/90 backdrop-blur-md">
                 <div className="flex items-start justify-between gap-4">
@@ -226,10 +237,13 @@ export default function FilterPanel() {
               </div>
 
               {/* Scrollable Content Container with Top & Bottom Fade Mask */}
-              <div className="relative flex-1 overflow-hidden">
+              <div className="relative flex-1 min-h-0 overflow-hidden">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#FAF6EE] to-transparent z-20" />
 
-                <div className="h-full overflow-y-auto overscroll-contain px-6 sm:px-8 pt-6 pb-28 space-y-9 relative z-10 custom-scrollbar">
+                <div
+                  data-lenis-prevent
+                  className="h-full overflow-y-auto overscroll-contain px-6 sm:px-8 pt-6 pb-28 space-y-9 relative z-10 custom-scrollbar"
+                >
                   {FILTER_GROUPS.map((group, groupIndex) => (
                     <motion.section
                       key={group.key}
@@ -325,7 +339,9 @@ export default function FilterPanel() {
             </motion.aside>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect } from 'react';
+import { useScrollLock } from '@/hooks/useScrollLock';
 
 interface Props {
   videoKey: string | null;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function TrailerModal({ videoKey, onClose }: Props) {
+  useScrollLock(Boolean(videoKey));
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();

@@ -36,6 +36,21 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.raf(time * 1000);
     };
 
+    const syncScrollLock = () => {
+      if (document.documentElement.getAttribute("data-scroll-locked") === "true") {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    const lockObserver = new MutationObserver(syncScrollLock);
+    lockObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-scroll-locked"],
+    });
+    syncScrollLock();
+
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
@@ -52,6 +67,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     scheduleRefresh();
 
     return () => {
+      lockObserver.disconnect();
       if (refreshTimer !== null) window.clearTimeout(refreshTimer);
       window.removeEventListener("resize", scheduleRefresh);
       window.removeEventListener("orientationchange", scheduleRefresh);

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import Image from 'next/image';
 import { useWatchlist } from '@/hooks/useWatchlist';
+import { useScrollLock } from '@/hooks/useScrollLock';
 import { getImageUrl } from '@/lib/tmdb';
 import { IMAGE_SIZES } from '@/lib/constants';
 import SlidingCounter from '@/components/motion/SlidingCounter';
@@ -11,6 +12,7 @@ import SlidingCounter from '@/components/motion/SlidingCounter';
 export default function WatchlistDrawer() {
   const [open, setOpen] = useState(false);
   const { list, remove, count } = useWatchlist();
+  useScrollLock(open);
 
   return (
     <>
@@ -50,6 +52,7 @@ export default function WatchlistDrawer() {
             />
             <motion.aside
               aria-label="My Watchlist drawer"
+              data-lenis-prevent
               className="fixed right-0 top-0 bottom-0 z-[4002] w-full max-w-[380px] bg-[#F5F0E8] border-l border-[#1A1A2E]/10 shadow-2xl flex flex-col"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
@@ -78,7 +81,7 @@ export default function WatchlistDrawer() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2.5">
+              <div data-lenis-prevent className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-2.5">
                 <AnimatePresence>
                   {list.length === 0 && (
                     <p className="text-center text-ink-soft mt-12 font-mono text-xs tracking-wider px-4 leading-relaxed">
