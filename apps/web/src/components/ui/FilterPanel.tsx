@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useFilters, FiltersState } from "@/context/FilterContext";
 import MagneticButton from "./MagneticButton";
+import SlidingCounter from "@/components/motion/SlidingCounter";
 
 const GENRES = [
   "Action",
@@ -130,8 +131,13 @@ export default function FilterPanel() {
             d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"
           />
         </svg>
-        <span className="leading-none">
-          Filters{activeCount > 0 ? ` (${activeCount})` : ""}
+        <span className="leading-none flex items-center gap-1 font-light">
+          <span>Filters</span>
+          {activeCount > 0 && (
+            <span className="inline-flex items-center font-mono text-[11px] text-[#9A7420]">
+              (<SlidingCounter value={activeCount} />)
+            </span>
+          )}
         </span>
       </button>
 
@@ -211,8 +217,9 @@ export default function FilterPanel() {
                     </span>
                   </div>
                   {activeCount > 0 && (
-                    <span className="shrink-0 text-xs font-body uppercase tracking-[0.12em] px-3 py-1 rounded-full bg-[#C9A84C]/20 text-[#6F5212] font-semibold">
-                      {activeCount} Selected
+                    <span className="shrink-0 text-xs font-body uppercase tracking-[0.12em] px-3 py-1 rounded-full bg-[#C9A84C]/20 text-[#6F5212] font-medium inline-flex items-center gap-1.5">
+                      <SlidingCounter value={activeCount} />
+                      <span>Selected</span>
                     </span>
                   )}
                 </div>

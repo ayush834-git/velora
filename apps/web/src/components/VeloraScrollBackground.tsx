@@ -57,6 +57,9 @@ function ScrollLayer({
 
 export default function VeloraScrollBackground() {
   const { scrollYProgress } = useScroll();
+  const haloY = useTransform(scrollYProgress, [0, 1], ['-12vh', '32vh']);
+  const haloScale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1.18, 0.94]);
+  const haloOpacity = useTransform(scrollYProgress, [0, 0.48, 0.72, 1], [0.55, 0.72, 0.28, 0.5]);
 
   return (
     <div className="velora-bg-root" aria-hidden="true" role="presentation">
@@ -70,6 +73,16 @@ export default function VeloraScrollBackground() {
           scrollYProgress={scrollYProgress}
         />
       ))}
+      <motion.div
+        className="pointer-events-none fixed inset-0 z-[1] mix-blend-soft-light"
+        style={{
+          y: haloY,
+          scale: haloScale,
+          opacity: haloOpacity,
+          background:
+            'radial-gradient(65vw 42vh at 52% 28%, rgba(252, 240, 212, 0.85) 0%, rgba(201, 168, 76, 0.24) 45%, transparent 78%)',
+        }}
+      />
     </div>
   );
 }

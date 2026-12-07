@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useFilters } from "@/context/FilterContext";
+import SpotlightCard from "@/components/motion/SpotlightCard";
+import HairlineRule from "@/components/motion/HairlineRule";
 
 // ─── Time → Mood data ────────────────────────────────────────────────────────
 interface TimeMood {
@@ -273,68 +275,70 @@ export default function MoodClockScene() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-15%" }}
-          transition={{ duration: 0.55, delay: 0.18 }}
-          className="w-full max-w-[600px] rounded-2xl overflow-hidden bg-[#FAF6EE]/90 backdrop-blur-xl border border-[#1A1A2E]/10 shadow-[0_16px_48px_rgba(26,26,46,0.07)]"
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.55, delay: 0.12 }}
+          className="w-full max-w-[600px] rounded-2xl overflow-hidden bg-[#FAF6EE]/85 backdrop-blur-xl border border-[#1A1A2E]/10 shadow-[0_14px_44px_rgba(26,26,46,0.06)]"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5 p-6 sm:px-7 sm:py-6">
-            {/* Text */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#C9A84C]" />
-                <span className="text-xs font-mono uppercase tracking-[0.2em] text-golden-warm">
-                  {mood.label}
-                </span>
-              </div>
-              <h3 className="font-display font-normal text-ink text-xl md:text-2xl mb-1">
-                {mood.headline}
-              </h3>
-              <p className="font-body text-ink-soft text-sm leading-[1.6]">{mood.sub}</p>
-            </div>
-
-            {/* CTAs */}
-            <AnimatePresence mode="wait">
-              {!accepted ? (
-                <motion.div
-                  key="cta"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="flex flex-col sm:items-end gap-2.5 flex-shrink-0"
-                >
-                  <button
-                    type="button"
-                    onClick={handleAccept}
-                    className="btn-primary btn-premium min-h-[44px] px-6 py-2.5 text-xs font-body font-medium uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer"
-                    aria-label={`${mood.btnText} — mood filter for this time of day`}
-                  >
-                    {mood.btnText}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleDecline}
-                    className="btn-premium border border-[#1A1A2E]/15 bg-white/80 text-[#1A1A2E] hover:border-[#9A7420]/50 min-h-[44px] px-5 py-2.5 text-xs font-body font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-colors cursor-pointer"
-                  >
-                    I&rsquo;ll choose
-                  </button>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="done"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.25 }}
-                  className="flex items-center gap-2.5 flex-shrink-0"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[#C9A84C]" />
-                  <span className="text-xs font-body tracking-[0.18em] uppercase text-golden-warm font-medium">
-                    {mood.mood} · Scrolling
+          <SpotlightCard>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 p-6 sm:px-7 sm:py-6">
+              {/* Text */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
+                  <span className="text-[11px] font-mono font-normal uppercase tracking-[0.22em] text-golden-warm">
+                    {mood.label}
                   </span>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                </div>
+                <h3 className="font-display font-light text-ink text-2xl md:text-[28px] leading-tight mb-1">
+                  {mood.headline}
+                </h3>
+                <p className="font-body font-light text-ink-soft text-sm leading-[1.6]">{mood.sub}</p>
+              </div>
+
+              {/* CTAs */}
+              <AnimatePresence mode="wait">
+                {!accepted ? (
+                  <motion.div
+                    key="cta"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    className="flex flex-col sm:items-end gap-2.5 flex-shrink-0"
+                  >
+                    <button
+                      type="button"
+                      onClick={handleAccept}
+                      className="btn-primary btn-premium min-h-[44px] px-6 py-2.5 text-xs font-body font-normal uppercase tracking-[0.14em] whitespace-nowrap cursor-pointer"
+                      aria-label={`${mood.btnText} — mood filter for this time of day`}
+                    >
+                      {mood.btnText}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleDecline}
+                      className="btn-premium border border-[#1A1A2E]/15 bg-white/75 text-[#1A1A2E] hover:border-[#9A7420]/50 min-h-[44px] px-5 py-2.5 text-xs font-body font-normal uppercase tracking-[0.14em] whitespace-nowrap transition-colors cursor-pointer"
+                    >
+                      I&rsquo;ll choose
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="done"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex items-center gap-2.5 flex-shrink-0"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#C9A84C]" />
+                    <span className="text-xs font-body tracking-[0.18em] uppercase text-golden-warm font-medium">
+                      {mood.mood} · Scrolling
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </SpotlightCard>
         </motion.div>
 
         {/* Day progress bar */}
@@ -342,27 +346,29 @@ export default function MoodClockScene() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.35 }}
+          transition={{ duration: 0.55, delay: 0.25 }}
           className="w-full max-w-[600px] mt-8"
         >
-          <div className="flex justify-between mb-2.5 text-xs tracking-[0.18em] uppercase text-ink-soft font-mono">
+          <div className="flex justify-between mb-2.5 text-[11px] tracking-[0.2em] uppercase text-ink-soft font-mono">
             <span>12 AM</span>
-            <span className="text-golden-warm font-medium">
+            <span className="text-golden-warm font-normal">
               Now · {mood.label}
             </span>
             <span>11 PM</span>
           </div>
-          <div className="h-[2px] rounded-full overflow-visible relative bg-[#1A1A2E]/10">
+          <div className="h-px rounded-full overflow-visible relative bg-[#1A1A2E]/12">
             <motion.div
               className="h-full rounded-full relative origin-left bg-gradient-to-r from-[#9A7420] to-[#C9A84C]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: dayPct / 100 }}
               transition={{ duration: 0.9, ease: "easeOut" }}
             >
-              <div className="absolute -right-1 -top-[3px] w-2 h-2 rounded-full bg-[#C9A84C]" />
+              <div className="absolute -right-1 -top-[3px] w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
             </motion.div>
           </div>
         </motion.div>
+
+        <HairlineRule maxWidthClass="w-full" className="mt-16 md:mt-20" />
       </div>
     </section>
   );

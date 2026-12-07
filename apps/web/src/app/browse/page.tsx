@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { useSearchParams, useRouter } from "next/navigation";
 import FilmCard from "@/components/FilmCard";
 import MagneticButton from "@/components/ui/MagneticButton";
+import BlurMaskText from "@/components/motion/BlurMaskText";
+import HairlineRule from "@/components/motion/HairlineRule";
 import { DEMO_MOVIES } from "@/lib/constants";
 
 type TmdbMovie = {
@@ -175,15 +177,12 @@ function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
           {isLoading && Array.from({ length: 10 }).map((_, i) => <SkeletonCard key={`skel-${i}`} />)}
 
           {!isLoading &&
-            movies.map((movie, i) => (
-              <motion.a
+            movies.map((movie) => (
+              <a
                 key={movie.id}
                 href={`https://www.themoviedb.org/movie/${movie.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: Math.min(i * 0.03, 0.3), ease: [0.16, 1, 0.3, 1] }}
                 className="flex-shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-[#9A7420] rounded-2xl block"
               >
                 <FilmCard
@@ -197,7 +196,7 @@ function GenreRow({ genre }: { genre: (typeof GENRE_ROWS)[number] }) {
                   }}
                   style={{ width: 210, height: 315 }}
                 />
-              </motion.a>
+              </a>
             ))}
 
           {!isLoading && movies.length === 0 && (
@@ -252,27 +251,27 @@ function BrowseContent() {
       <main id="main-content" className="flex-1">
         {/* Hero Section */}
         <section className="relative py-14 md:py-20 text-center px-6 md:px-12 lg:px-16 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="velora-eyebrow mb-4">
+          <div>
+            <span className="velora-eyebrow mb-4 block">
               {mood ? "Tailored for you" : "Cinema Library"}
             </span>
-            <h2
-              className="velora-section-title font-display font-light text-ink capitalize"
+            <BlurMaskText
+              text={mood ? `${mood.replace("-", " ")} Collection` : "Explore by Genre"}
+              as="h2"
+              immediate={true}
+              highlightWord={mood ? "Collection" : "Genre"}
+              className="velora-section-title font-light text-ink capitalize"
               style={{ fontSize: "var(--text-headline)" }}
-            >
-              {mood ? `${mood.replace("-", " ")} Collection` : "Explore by Genre"}
-            </h2>
-            <p className="mt-5 text-ink-soft font-body max-w-lg mx-auto leading-[1.7] text-base">
+            />
+            <p className="mt-5 text-ink-soft font-body font-light max-w-lg mx-auto leading-[1.7] text-base">
               {mood
                 ? "Discover films that match your exact craving right now. A handpicked selection for your mood."
                 : "Dive into curated collections across every genre. Discover your next favorite film from timeless masterpieces to hidden gems."}
             </p>
-          </motion.div>
+          </div>
         </section>
+
+        <HairlineRule className="mb-12 md:mb-14" />
 
         {/* Genre Collections */}
         <div className="pb-16">

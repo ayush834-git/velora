@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, DM_Mono, Bodoni_Moda } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Instrument_Serif,
+  Manrope,
+  DM_Mono,
+  Bodoni_Moda,
+  La_Belle_Aurore,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import "../styles/awwwards-motion.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import { FilterProvider } from "@/context/FilterContext";
 import VeloraScrollBackground from "@/components/VeloraScrollBackground";
@@ -10,16 +18,26 @@ import VeloraCursor from "@/components/VeloraCursor";
 import WatchlistDrawer from "@/components/WatchlistDrawer";
 import { TrailerProvider } from "@/context/TrailerContext";
 
-const playfairDisplay = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -34,6 +52,13 @@ const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-bodoni",
+  display: "swap",
+});
+
+const laBelleAurore = La_Belle_Aurore({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -59,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${dmSans.variable} ${dmMono.variable} ${bodoniModa.variable}`}
+      className={`${cormorant.variable} ${instrumentSerif.variable} ${manrope.variable} ${dmMono.variable} ${bodoniModa.variable} ${laBelleAurore.variable}`}
     >
       <head>
         <link rel="preload" as="image" href="/assets/backgrounds/velora-bg-amber.avif" type="image/avif" />

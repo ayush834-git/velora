@@ -41,11 +41,11 @@ export default function MagneticButton({
   };
 
   const base =
-    'relative inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-full font-body text-xs md:text-[13px] font-medium tracking-[0.14em] uppercase whitespace-nowrap overflow-hidden transition-all duration-300 cursor-pointer';
+    'relative inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-full font-body text-xs font-normal tracking-[0.18em] uppercase whitespace-nowrap overflow-hidden transition-all duration-400 cursor-pointer';
   const gold =
-    'bg-[#C9A84C] text-[#1A1A2E] hover:bg-[#d2b35b] hover:shadow-[0_10px_28px_rgba(201,168,76,0.38)]';
+    'bg-[#C9A84C] text-[#1A1A2E] border border-[#9A7420]/25 hover:bg-[#d2b35b] hover:shadow-[0_10px_28px_rgba(201,168,76,0.3)]';
   const ghost =
-    'border border-[#1A1A2E]/25 text-[#1A1A2E] bg-white/55 backdrop-blur-sm hover:border-[#C9A84C] hover:bg-white/85';
+    'border border-[#1A1A2E]/20 text-[#1A1A2E] bg-white/50 backdrop-blur-sm hover:border-[#9A7420]/60 hover:bg-white/80';
 
   return (
     <motion.button

@@ -3,9 +3,10 @@
 import { useWatchlist } from '@/hooks/useWatchlist';
 import FilmCard from '@/components/FilmCard';
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import MagneticButton from '@/components/ui/MagneticButton';
+import BlurMaskText from '@/components/motion/BlurMaskText';
+import SpotlightCard from '@/components/motion/SpotlightCard';
 
 export default function WatchlistPage() {
   const { list, remove } = useWatchlist();
@@ -41,37 +42,31 @@ export default function WatchlistPage() {
       <main id="main-content" className="flex-1">
         {/* ─── Hero header ─── */}
         <section className="relative py-14 md:py-20 text-center px-6 md:px-12 lg:px-16 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="velora-eyebrow mb-4">
+          <div>
+            <span className="velora-eyebrow mb-4 block">
               Saved Films
             </span>
-            <h2
-              className="velora-section-title font-display font-light text-ink"
+            <BlurMaskText
+              text="A quiet place for the films that stay with you."
+              as="h2"
+              immediate={true}
+              highlightWord="stay"
+              className="velora-section-title font-light text-ink"
               style={{ fontSize: "var(--text-headline)" }}
-            >
-              A quiet place for the films that stay with you.
-            </h2>
-            <p className="mt-5 text-ink-soft font-body max-w-md mx-auto leading-[1.7] text-base">
+            />
+            <p className="mt-5 text-ink-soft font-body font-light max-w-md mx-auto leading-[1.7] text-base">
               {list.length === 0
                 ? "Every unforgettable journey begins with a single discovery."
                 : `${list.length} ${list.length === 1 ? "film" : "films"} saved for your next viewing.`}
             </p>
-          </motion.div>
+          </div>
         </section>
 
         {/* ─── Content ─── */}
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pb-20">
           {list.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-xl mx-auto text-center py-12 sm:py-14 px-6 sm:px-10 rounded-2xl border border-[#1A1A2E]/10 bg-[#FAF6EE]/85 backdrop-blur-sm shadow-[0_14px_40px_rgba(26,26,46,0.05)]"
-            >
+            <SpotlightCard className="max-w-xl mx-auto rounded-2xl border border-[#1A1A2E]/10 bg-[#FAF6EE]/85 backdrop-blur-sm shadow-[0_14px_40px_rgba(26,26,46,0.05)]">
+              <div className="text-center py-12 sm:py-14 px-6 sm:px-10">
               {/* Decorative Reel Icon */}
               <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[#C9A84C]/14 border border-[#9A7420]/25 flex items-center justify-center text-[#9A7420]">
                 <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.4}>
@@ -102,19 +97,13 @@ export default function WatchlistPage() {
                   Spin the Reel
                 </MagneticButton>
               </div>
-            </motion.div>
+              </div>
+            </SpotlightCard>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5 md:gap-6">
-              {list.map((film, i) => (
-                <motion.div
+              {list.map((film) => (
+                <div
                   key={film.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: Math.min(i * 0.04, 0.4),
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
                   className="group relative"
                 >
                   <a
@@ -138,7 +127,7 @@ export default function WatchlistPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
-                </motion.div>
+                </div>
               ))}
             </div>
           )}

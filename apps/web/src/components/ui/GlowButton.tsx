@@ -49,9 +49,9 @@ export default function GlowButton({
     <motion.button
       type="button"
       onClick={onClick}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.97 }}
-      className={`glow-button relative inline-flex items-center justify-center gap-2 rounded-full font-body font-medium tracking-[0.14em] uppercase whitespace-nowrap transition-all duration-300 cursor-pointer ${variants[variant]} ${sizes[size]} ${className}`}
+      whileHover={{ y: -1.5 }}
+      whileTap={{ scale: 0.98 }}
+      className={`glow-button relative inline-flex items-center justify-center gap-2 rounded-full font-body font-normal tracking-[0.18em] uppercase whitespace-nowrap transition-all duration-400 cursor-pointer ${variants[variant]} ${sizes[size]} ${className}`}
       data-cursor-hover
       {...rest}
     >

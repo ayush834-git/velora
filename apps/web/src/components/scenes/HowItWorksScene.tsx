@@ -1,6 +1,8 @@
 "use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+
+import SpotlightCard from "@/components/motion/SpotlightCard";
+import BlurMaskText from "@/components/motion/BlurMaskText";
+import HairlineRule from "@/components/motion/HairlineRule";
 
 const STEPS = [
   {
@@ -21,67 +23,50 @@ const STEPS = [
 ];
 
 export default function HowItWorksScene() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10%" });
-
   return (
-    <section
-      ref={ref}
-      className="relative px-6 md:px-12 lg:px-16 py-20 md:py-28 overflow-hidden"
-    >
+    <section className="relative px-6 md:px-12 lg:px-16 py-20 md:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-12 md:mb-14 text-center md:text-left"
-        >
-          <span className="velora-eyebrow mb-3">
+        <div className="mb-12 md:mb-14 text-center md:text-left">
+          <span className="velora-eyebrow mb-3 block">
             The Ritual
           </span>
-          <h2
-            className="velora-section-title font-display font-light text-ink"
+          <BlurMaskText
+            text="Three steps to your next obsession"
+            as="h2"
+            highlightWord="obsession"
+            className="velora-section-title font-light text-ink"
             style={{ fontSize: "var(--text-headline)" }}
-          >
-            Three steps to your{" "}
-            <span className="text-golden-warm font-normal italic">next obsession</span>
-          </h2>
-        </motion.div>
+          />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {STEPS.map((step, i) => (
-            <motion.div
+          {STEPS.map((step) => (
+            <SpotlightCard
               key={step.number}
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.65,
-                delay: i * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{ y: -4 }}
-              className="relative p-8 md:p-10 rounded-2xl bg-[#FAF6EE]/80 backdrop-blur-md border border-[#1A1A2E]/10 shadow-[0_12px_36px_rgba(26,26,46,0.05)] hover:border-[#9A7420]/35 transition-all duration-300 overflow-hidden group"
+              className="rounded-2xl bg-[#FAF6EE]/78 backdrop-blur-md border border-[#1A1A2E]/10 shadow-[0_12px_36px_rgba(26,26,46,0.04)] hover:border-[#9A7420]/40 hover:-translate-y-0.5 transition-all duration-500 p-8 md:p-10"
             >
               <div
-                className="font-display font-extralight leading-none mb-6 select-none text-gradient-gold"
+                className="font-display font-light leading-none mb-6 select-none text-gradient-gold"
                 style={{
-                  fontSize: "clamp(3rem, 5vw, 4.5rem)",
+                  fontSize: "clamp(2.85rem, 4.6vw, 4.1rem)",
                 }}
               >
                 {step.number}
               </div>
 
-              <div className="w-10 h-[2px] mb-6 bg-gradient-to-r from-[#9A7420] to-transparent opacity-60" />
+              <div className="w-9 h-px mb-6 bg-gradient-to-r from-[#9A7420]/70 to-transparent" />
 
-              <h3 className="font-display font-medium text-ink mb-4 tracking-tight text-xl md:text-2xl">
+              <h3 className="font-display font-normal text-ink mb-3 tracking-tight text-2xl md:text-[26px]">
                 {step.title}
               </h3>
-              <p className="text-ink-soft leading-[1.7] font-body text-base">
+              <p className="text-ink-soft font-light leading-[1.7] font-body text-[15px]">
                 {step.body}
               </p>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
+
+        <HairlineRule maxWidthClass="w-full" className="mt-20 md:mt-24" />
       </div>
     </section>
   );

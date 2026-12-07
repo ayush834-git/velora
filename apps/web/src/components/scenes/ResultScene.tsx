@@ -7,6 +7,8 @@ import { Movie } from "@/types/movie";
 import { getImageUrl } from "@/lib/tmdb";
 import { IMAGE_SIZES } from "@/lib/constants";
 import GlowButton from "@/components/ui/GlowButton";
+import DiagonalMaskWipe from "@/components/motion/DiagonalMaskWipe";
+import { RollArrow, RollText } from "@/components/motion/RollText";
 import { getBackdropPath, getPosterPath } from "@/lib/movie-utils";
 import { useFilters } from "@/context/FilterContext";
 import { useTrailer } from "@/context/TrailerContext";
@@ -108,35 +110,58 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
   }, [filters, movie?.id, movie?.release_date, movie?.title]);
 
   return (
-    <section ref={sectionRef} id="movie-banner" className="scene relative py-20 md:py-28 flex items-center overflow-hidden bg-[#0D0D1A]">
+    <section ref={sectionRef} id="movie-banner" className="scene scroll-mt-20 relative py-28 md:py-36 flex items-center overflow-hidden">
       <div id="result" className="absolute top-0 left-0 h-px w-px" />
 
-      {/* Cinematic Backdrop Image & Overlay */}
-      {backdropSrc && (
-        <motion.div
-          className="absolute inset-0 z-0 origin-center"
-          initial={{ opacity: 0, scale: 1.03 }}
-          animate={isInView && movie ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.03 }}
-          transition={{
-            opacity: { duration: 0.65, ease: "easeOut" },
-            scale: { duration: 1.2, delay: 0.15, ease: "easeOut" },
+      {/* Feathered vertical obsidian stage so top Spin & bottom Grid parchment melt seamlessly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[#0D0D1A]"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.92) 7%, #000 13%, #000 87%, rgba(0,0,0,0.92) 93%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.92) 7%, #000 13%, #000 87%, rgba(0,0,0,0.92) 93%, transparent 100%)",
+        }}
+      >
+        <div
+          className="pointer-events-none absolute -top-24 left-1/4 h-[34rem] w-[34rem] rounded-full opacity-35 mix-blend-soft-light z-[5]"
+          style={{
+            background: "radial-gradient(circle, rgba(201,168,76,0.52) 0%, transparent 70%)",
           }}
-        >
-          <Image
-            src={backdropSrc}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            placeholder={backdropBlur ? "blur" : "empty"}
-            blurDataURL={backdropBlur}
-            className="object-cover blur-[6px] saturate-[1.15] brightness-[0.35]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A] via-[#0D0D1A]/65 to-[#0D0D1A]/35" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D1A]/85 via-[#0D0D1A]/35 to-transparent" />
-          <div className="absolute inset-0 z-0 velora-grain-local" />
-        </motion.div>
-      )}
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 top-[7%] h-px z-10 bg-gradient-to-r from-transparent via-[#C9A84C]/30 to-transparent"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-[7%] h-px z-10 bg-gradient-to-r from-transparent via-[#C9A84C]/30 to-transparent"
+        />
+
+        {/* Cinematic Backdrop Image & Overlay */}
+        {backdropSrc && (
+          <motion.div
+            className="absolute inset-0 z-0 origin-center"
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={isInView && movie ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.03 }}
+            transition={{
+              opacity: { duration: 0.65, ease: "easeOut" },
+              scale: { duration: 1.2, delay: 0.15, ease: "easeOut" },
+            }}
+          >
+            <Image
+              src={backdropSrc}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              placeholder={backdropBlur ? "blur" : "empty"}
+              blurDataURL={backdropBlur}
+              className="object-cover blur-[6px] saturate-[1.15] brightness-[0.35]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A] via-[#0D0D1A]/65 to-[#0D0D1A]/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D1A]/85 via-[#0D0D1A]/35 to-transparent" />
+            <div className="absolute inset-0 z-0 velora-grain-local" />
+          </motion.div>
+        )}
+      </div>
 
       {/* Main Content Card */}
       <motion.div
@@ -152,11 +177,12 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
             transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="flex justify-center md:justify-start"
           >
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="relative w-60 h-[22.5rem] md:w-72 md:h-[27rem] lg:w-80 lg:h-[30rem] rounded-2xl overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.65),0_0_0_1px_rgba(245,240,232,0.12)]"
-            >
+            <DiagonalMaskWipe>
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="relative w-60 h-[22.5rem] md:w-72 md:h-[27rem] lg:w-80 lg:h-[30rem] rounded-2xl overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.65),0_0_0_1px_rgba(245,240,232,0.12)]"
+              >
               {posterSrc ? (
                 <Image
                   src={posterSrc}
@@ -185,7 +211,8 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
               </motion.div>
 
               {isTransitioning && <div className="absolute inset-0 shimmer opacity-80" />}
-            </motion.div>
+              </motion.div>
+            </DiagonalMaskWipe>
           </motion.div>
 
           {/* Film Details */}
@@ -204,21 +231,16 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
             <h2
               className="text-[#F5F0E8] pb-[0.06em]"
               style={{
-                fontFamily: "var(--font-accent), serif",
-                fontWeight: 500,
-                letterSpacing: "-0.02em",
-                lineHeight: 1.08,
-                fontSize: "clamp(2.2rem, 4.2vw, 3.75rem)",
+                fontFamily: "var(--font-editorial), var(--font-display), serif",
+                fontWeight: 400,
+                letterSpacing: "-0.025em",
+                lineHeight: 1.04,
+                fontSize: "clamp(2.5rem, 4.6vw, 4.25rem)",
               }}
             >
-              <motion.span
-                className="inline-block"
-                initial={{ opacity: 0, y: 12 }}
-                animate={isInView && movie ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              >
+              <span className="inline-block">
                 {movie?.title ?? "Loading Film"}
-              </motion.span>
+              </span>
             </h2>
 
             {/* Metadata Line */}
@@ -253,6 +275,9 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                 transition={{ duration: 0.5, delay: 0.65 }}
                 className="max-w-[560px] mx-auto md:mx-0 mt-4 pl-5 border-l-2 border-[#C9A84C] relative"
               >
+                <span className="font-script text-[18px] text-[#E6CA78]/90 block mb-1">
+                  a note on tonight&apos;s pick
+                </span>
                 <p className="text-[#F5F0E8]/90 font-accent italic text-[1.05rem] leading-relaxed tracking-wide">
                   &ldquo;{aiReasonChars.map((char, i) => (
                     <motion.span
@@ -278,22 +303,25 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
               <div className="flex items-center flex-wrap justify-center md:justify-start gap-3.5">
                 <GlowButton
                   variant="primary"
+                  className="velora-roll-trigger"
                   onClick={() => {
                     if (onSpinAgain) onSpinAgain();
                     else document.getElementById("spin")?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
-                  Spin Again
+                  <RollText text="Spin Again" />
+                  <RollArrow className="opacity-80" />
                 </GlowButton>
 
                 {trailerKey && (
                   <GlowButton
                     variant="ghost"
                     onClick={() => openTrailer(trailerKey)}
-                    className="!border !border-[#F5F0E8]/30 !text-[#F5F0E8] hover:!border-[#C9A84C]/70 hover:!bg-[#F5F0E8]/10"
+                    className="velora-roll-trigger !border !border-[#F5F0E8]/30 !text-[#F5F0E8] hover:!border-[#C9A84C]/70 hover:!bg-[#F5F0E8]/10"
                     data-cursor="PLAY"
                   >
-                    Play Trailer
+                    <RollText text="Play Trailer" />
+                    <RollArrow direction="play" className="opacity-85" />
                   </GlowButton>
                 )}
 
@@ -302,9 +330,10 @@ export default function ResultScene({ movie, isTransitioning = false, onSpinAgai
                     href={`https://www.themoviedb.org/movie/${movie.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center min-h-[44px] px-7 py-3 rounded-full bg-transparent border border-[#F5F0E8]/25 text-[#F5F0E8]/85 text-xs tracking-[0.14em] uppercase font-body font-medium hover:bg-[#F5F0E8]/10 hover:text-[#F5F0E8] transition-colors whitespace-nowrap"
+                    className="velora-roll-trigger inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-full bg-transparent border border-[#F5F0E8]/25 text-[#F5F0E8]/85 text-xs tracking-[0.14em] uppercase font-body font-medium hover:bg-[#F5F0E8]/10 hover:text-[#F5F0E8] transition-colors whitespace-nowrap"
                   >
-                    View on TMDB
+                    <RollText text="View on TMDB" />
+                    <RollArrow direction="up-right" className="opacity-75" />
                   </a>
                 )}
               </div>

@@ -158,15 +158,42 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
 
               <AnimatedText
                 text="One click. One film."
-                className="velora-section-title font-display font-light text-ink mb-6"
+                highlightWord="film"
+                className="velora-section-title font-light text-ink mb-6"
                 style={{ fontSize: 'var(--text-headline)' }}
-                delay={0.08}
+                delay={0.05}
                 stagger={0.03}
                 splitBy="words"
                 as="h2"
               />
 
               <div className="relative w-56 h-56 md:w-72 md:h-72 mx-auto my-10" data-cursor="SPIN">
+                {/* Precision orbital lens reticle */}
+                <motion.svg
+                  aria-hidden="true"
+                  viewBox="0 0 240 240"
+                  className="absolute inset-0 w-full h-full pointer-events-none"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 28, ease: 'linear', repeat: Infinity }}
+                >
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="116"
+                    fill="none"
+                    stroke="rgba(154, 116, 32, 0.25)"
+                    strokeWidth="0.75"
+                    strokeDasharray="2 10"
+                  />
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="102"
+                    fill="none"
+                    stroke="rgba(201, 168, 76, 0.3)"
+                    strokeWidth="0.75"
+                  />
+                </motion.svg>
                 <div className="spin-ring w-[85%] h-[85%] top-[7.5%] left-[7.5%]" />
                 <div className="spin-ring w-[70%] h-[70%] top-[15%] left-[15%]" />
 
@@ -175,21 +202,16 @@ export default function SpinRitual({ movies, onResult }: SpinRitualProps) {
                     onClick={startSpin}
                     disabled={isSpinning || flashPool.length === 0}
                     data-cursor="SPIN"
-                    className="spin-glow-pulse relative overflow-hidden w-28 h-28 md:w-36 md:h-36 !rounded-full !p-0 flex items-center justify-center text-[#1A1A2E] font-display text-xl md:text-2xl tracking-[0.2em] uppercase disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="spin-glow-pulse relative overflow-hidden w-28 h-28 md:w-36 md:h-36 !rounded-full !p-0 flex items-center justify-center text-[#1A1A2E] font-display font-light text-xl md:text-2xl tracking-[0.22em] uppercase disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSpinning ? '...' : 'SPIN'}
                   </MagneticButton>
                 </div>
               </div>
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.3 }}
-                className="text-ink-soft text-sm mt-4 italic"
-              >
+              <p className="text-ink-soft font-accent text-lg mt-4 italic">
                 One click. One film. No paradox of choice.
-              </motion.p>
+              </p>
 
               {activeFilterLabels.length > 0 && (
                 <motion.p

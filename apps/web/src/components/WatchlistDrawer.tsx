@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import { getImageUrl } from '@/lib/tmdb';
 import { IMAGE_SIZES } from '@/lib/constants';
+import SlidingCounter from '@/components/motion/SlidingCounter';
 
 export default function WatchlistDrawer() {
   const [open, setOpen] = useState(false);
@@ -30,8 +31,8 @@ export default function WatchlistDrawer() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
         </svg>
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#C9A84C] text-[#1A1A2E] text-[11px] font-bold flex items-center justify-center font-mono">
-            {count}
+          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#C9A84C] text-[#1A1A2E] text-[11px] font-medium flex items-center justify-center font-mono">
+            <SlidingCounter value={count} />
           </span>
         )}
       </motion.button>
@@ -60,8 +61,9 @@ export default function WatchlistDrawer() {
                   <h2 className="font-display text-2xl text-[#1A1A2E] font-light">
                     My Watchlist
                   </h2>
-                  <p className="font-mono text-xs text-ink-soft tracking-[0.16em] uppercase mt-1">
-                    {count} film{count !== 1 ? 's' : ''} saved
+                  <p className="font-mono text-xs text-ink-soft tracking-[0.16em] uppercase mt-1 flex items-center gap-1.5">
+                    <SlidingCounter value={count} />
+                    <span>film{count !== 1 ? 's' : ''} saved</span>
                   </p>
                 </div>
                 <button

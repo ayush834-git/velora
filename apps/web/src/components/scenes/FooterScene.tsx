@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import HairlineRule from "@/components/motion/HairlineRule";
+import { RollArrow, RollText } from "@/components/motion/RollText";
 
 const FOOTER_LINKS = [
   { label: "Discover", href: "#curated" },
@@ -14,7 +16,6 @@ const FOOTER_LINKS = [
 
 export default function FooterScene() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-5%" });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -32,7 +33,7 @@ export default function FooterScene() {
   return (
     <footer
       ref={sectionRef}
-      className="scene relative pt-20 md:pt-28 pb-16 md:pb-24 px-6 md:px-12 lg:px-16 overflow-hidden border-t border-ink/10"
+      className="scene relative pt-20 md:pt-28 pb-16 md:pb-24 px-6 md:px-12 lg:px-16 overflow-hidden"
       id="footer"
     >
       <motion.div
@@ -56,26 +57,23 @@ export default function FooterScene() {
         VELORA
       </div>
 
+      <HairlineRule className="relative z-10 mb-14 md:mb-18" />
+
       <div className="relative z-10 max-w-7xl mx-auto w-full mt-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 pb-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h2 className="font-display text-3xl md:text-4xl text-ink mb-5 font-light tracking-[0.22em] uppercase">
+          <div>
+            <h2 className="font-display text-3xl md:text-4xl text-ink mb-5 font-light tracking-[0.24em] uppercase">
               Velora
             </h2>
-            <p className="text-ink-soft text-base md:text-lg leading-[1.7] max-w-sm font-body">
+            <p className="text-ink-soft font-light text-base leading-[1.7] max-w-sm font-body">
               The reel has not ended. It never does. Every film is a life; every viewing, a rebirth.
             </p>
-          </motion.div>
+            <p className="font-script text-[19px] text-[#7A5913] mt-4">
+              for quiet evenings &amp; sudden convictions
+            </p>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div>
             <h3 className="velora-eyebrow mb-6">Explore</h3>
             <ul className="space-y-3">
               {FOOTER_LINKS.map((item) => (
@@ -84,42 +82,39 @@ export default function FooterScene() {
                     <button
                       type="button"
                       onClick={() => handleAnchorClick(item.href)}
-                      className="text-base md:text-lg text-ink-soft hover:text-ink hover:translate-x-1 transition-all cursor-pointer py-1"
+                      className="velora-roll-trigger group inline-flex items-center gap-2 text-base text-ink-soft font-light hover:text-ink transition-colors cursor-pointer py-1"
                     >
-                      {item.label}
+                      <RollText text={item.label} />
+                      <RollArrow className="text-[#9A7420] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </button>
                   ) : (
                     <Link
                       href={item.href}
-                      className="inline-block text-base md:text-lg text-ink-soft hover:text-ink hover:translate-x-1 transition-all py-1"
+                      className="velora-roll-trigger group inline-flex items-center gap-2 text-base text-ink-soft font-light hover:text-ink transition-colors py-1"
                     >
-                      {item.label}
+                      <RollText text={item.label} />
+                      <RollArrow className="text-[#9A7420] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
                   )}
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between gap-10"
-          >
+          <div className="flex flex-col justify-between gap-10">
             <div>
               <h3 className="velora-eyebrow mb-6">The ritual</h3>
               <blockquote
-                className="font-display font-light text-ink italic leading-[1.35]"
-                style={{ fontSize: "clamp(1.35rem, 2.2vw, 2rem)" }}
+                className="font-editorial font-normal text-ink italic leading-[1.28]"
+                style={{ fontSize: "clamp(1.5rem, 2.5vw, 2.25rem)" }}
               >
                 &ldquo;Today, fate chooses your film.&rdquo;
               </blockquote>
             </div>
-            <div className="text-xs tracking-[0.16em] uppercase text-ink-soft font-mono">
+            <div className="text-xs tracking-[0.18em] uppercase text-ink-soft font-mono">
               Powered by TMDB · © {new Date().getFullYear()} Velora
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </footer>

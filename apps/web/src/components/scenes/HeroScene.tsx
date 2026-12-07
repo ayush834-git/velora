@@ -1,10 +1,13 @@
 "use client";
 
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import GlowButton from "@/components/ui/GlowButton";
 import CinematicDust from "@/components/ui/CinematicDust";
+import BlurMaskText from "@/components/motion/BlurMaskText";
+import DiagonalMaskWipe from "@/components/motion/DiagonalMaskWipe";
+import { RollArrow, RollText } from "@/components/motion/RollText";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const SUBTITLES = [
@@ -57,13 +60,6 @@ export default function HeroScene() {
   const headlineOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0.35]);
   const headlineScale = useTransform(scrollYProgress, [0, 0.65], [1, 0.96]);
 
-  const titleWords = useMemo(() => {
-    return title.split(" ").map((word) => ({
-      word,
-      chars: word.split(""),
-    }));
-  }, [title]);
-
   const scrollToSpin = () => {
     const el = document.getElementById("spin");
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -92,7 +88,7 @@ export default function HeroScene() {
         style={prefersReduced ? undefined : { y: headlineY, opacity: headlineOpacity, scale: headlineScale }}
       >
         <motion.div
-          className="mb-5"
+          className="mb-5 flex flex-col items-center gap-1.5"
           initial={prefersReduced ? false : { opacity: 0, y: 12 }}
           animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.32, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
@@ -100,29 +96,24 @@ export default function HeroScene() {
           <span className="velora-eyebrow">
             VELORA
           </span>
+          <span className="font-script text-[19px] sm:text-[21px] leading-tight text-[#7A5913]">
+            curated without algorithms
+          </span>
         </motion.div>
 
-        <h1
-          className="velora-hero-title font-accent font-light text-ink flex flex-wrap justify-center gap-x-[0.26em] gap-y-[0.06em] py-1 mb-4"
-          style={{ fontSize: "var(--text-hero)" }}
-          aria-label={title}
-        >
-          {titleWords.map((wordObj, wi) => (
-            <motion.span
-              key={wi}
-              className="inline-block will-change-transform"
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-              animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.4,
-                delay: 0.1 + wi * 0.1,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
-              {wordObj.word}
-            </motion.span>
-          ))}
-        </h1>
+        <DiagonalMaskWipe immediate delayMs={60}>
+          <BlurMaskText
+            text={title}
+            as="h1"
+            immediate={true}
+            highlightWord="fate"
+            highlightClassName="font-editorial italic font-normal text-[#8E6817]"
+            className="velora-hero-title font-light text-ink flex flex-wrap justify-center gap-x-[0.22em] gap-y-[0.06em] py-1 mb-4"
+            style={{ fontSize: "var(--text-hero)" }}
+            delay={0.08}
+            stagger={0.045}
+          />
+        </DiagonalMaskWipe>
 
         <SubtitleCycler prefersReduced={prefersReduced} />
 
@@ -132,14 +123,21 @@ export default function HeroScene() {
           animate={prefersReduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.32, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
         >
-          <GlowButton onClick={scrollToSpin} variant="primary" size="lg">
-            Spin Now
+          <GlowButton onClick={scrollToSpin} variant="primary" size="lg" className="velora-roll-trigger">
+            <RollText text="Spin Now" />
+            <RollArrow className="opacity-80" />
           </GlowButton>
-          <GlowButton onClick={() => router.push("/watchlist")} variant="secondary" size="lg">
-            My Watchlist
+          <GlowButton onClick={() => router.push("/watchlist")} variant="secondary" size="lg" className="velora-roll-trigger">
+            <RollText text="My Watchlist" />
+            <RollArrow direction="up-right" className="opacity-70" />
           </GlowButton>
         </motion.div>
       </motion.div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#F5F0E8]/30"
+      />
 
       <motion.div
         className="absolute bottom-8 left-0 right-0 overflow-hidden flex justify-center opacity-60"

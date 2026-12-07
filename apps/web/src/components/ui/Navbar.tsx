@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link';
 import FilterPanel from './FilterPanel';
 import MagneticButton from './MagneticButton';
+import { RollArrow, RollText } from '@/components/motion/RollText';
 import { useFilters } from '@/context/FilterContext';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
 
@@ -51,7 +52,7 @@ export default function Navbar() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Velora — scroll to top"
-            className="font-display tracking-[0.24em] md:tracking-[0.28em] uppercase text-ink hover:text-golden-warm transition-colors relative flex items-center h-9 min-w-[116px] shrink-0"
+            className="font-display tracking-[0.2em] sm:tracking-[0.26em] uppercase text-ink hover:text-golden-warm transition-colors relative flex items-center h-9 min-w-[84px] sm:min-w-[116px] shrink-0"
             data-cursor-hover
             onMouseEnter={() => setLogoPeriodBounce(true)}
           >
@@ -91,49 +92,50 @@ export default function Navbar() {
             </AnimatePresence>
           </button>
 
-          <div className="flex items-center gap-2.5 sm:gap-5 md:gap-7">
+          <div className="flex items-center gap-1.5 sm:gap-5 md:gap-7">
             <button
               type="button"
               onClick={() => scrollToSection('curated')}
-              className="hidden lg:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
+              className="velora-nav-link velora-roll-trigger hidden lg:inline-flex items-center min-h-[44px] text-xs font-light tracking-[0.2em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
-              Discover
+              <RollText text="Discover" />
             </button>
 
             <Link
               href="/browse"
-              className="hidden md:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
+              className="velora-nav-link velora-roll-trigger hidden md:inline-flex items-center min-h-[44px] text-xs font-light tracking-[0.2em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
-              Browse
+              <RollText text="Browse" />
             </Link>
 
             <button
               type="button"
               onClick={() => scrollToSection('spin')}
-              className="hidden lg:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
+              className="velora-nav-link velora-roll-trigger hidden lg:inline-flex items-center min-h-[44px] text-xs font-light tracking-[0.2em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
-              Spin
+              <RollText text="Spin" />
             </button>
 
             <Link
               href="/watchlist"
-              className="hidden sm:inline-flex items-center min-h-[44px] text-xs font-medium tracking-[0.18em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
+              className="velora-nav-link velora-roll-trigger hidden sm:inline-flex items-center min-h-[44px] text-xs font-light tracking-[0.2em] uppercase text-ink-soft hover:text-ink transition-colors whitespace-nowrap"
               data-cursor-hover
             >
-              Watchlist
+              <RollText text="Watchlist" />
             </Link>
 
             <FilterPanel />
 
             <MagneticButton
               onClick={() => scrollToSection('spin')}
-              className={`btn-premium text-xs uppercase font-medium tracking-[0.14em] border border-[#9A7420]/35 text-[#1A1A2E] ${activeFilters.length > 0 ? 'ring-2 ring-[#C9A84C]/45 shadow-[0_0_24px_rgba(201,168,76,0.28)]' : ''} ${scrolled ? '!px-5 !py-2.5' : ''}`}
+              className={`velora-roll-trigger btn-premium !px-4 sm:!px-6 !py-2 sm:!py-2.5 text-[11px] sm:text-xs uppercase font-normal tracking-[0.14em] sm:tracking-[0.16em] border border-[#9A7420]/30 text-[#1A1A2E] ${activeFilters.length > 0 ? 'ring-1 ring-[#C9A84C]/55 shadow-[0_0_24px_rgba(201,168,76,0.28)]' : ''}`}
               data-cursor="SPIN"
             >
-              Spin Now
+              <RollText text="Spin Now" />
+              <RollArrow className="hidden sm:inline-flex opacity-75" />
             </MagneticButton>
           </div>
         </nav>

@@ -21,9 +21,9 @@
   --color-rose: #bf6c86;
   --color-emerald: #4f9b84;
   --color-lavender: #8f88be;
-  --font-display: var(--font-playfair), Georgia, serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
-  --font-accent: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-accent: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
   --font-numeral: var(--font-bodoni), Georgia, serif;
   --font-label: var(--font-dm-mono), ui-monospace, monospace;
@@ -39,11 +39,11 @@
   --bloom: rgba(201, 168, 76, 0.08);
 
   /* Typography */
-  --font-display: var(--font-playfair), Georgia, serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
   --font-label: var(--font-dm-mono), ui-monospace, monospace;
   --font-numeral: var(--font-bodoni), Georgia, serif;
-  --font-accent: var(--font-playfair), Georgia, serif;
+  --font-accent: var(--font-instrument-serif), Georgia, serif;
 
   /* Motion easings */
   --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -58,10 +58,10 @@
   --background: var(--parchment);
   --foreground: var(--ink);
   --scroll: 0;
-  --text-hero: clamp(2.75rem, 6.2vw, 6.25rem);
-  --text-headline: clamp(2rem, 3.8vw, 3.35rem);
-  --text-subheadline: clamp(1.35rem, 2.2vw, 1.85rem);
-  --text-body: clamp(1rem, 1.15vw, 1.125rem);
+  --text-hero: clamp(3rem, 6.8vw, 6.75rem);
+  --text-headline: clamp(2.25rem, 4.2vw, 3.85rem);
+  --text-subheadline: clamp(1.45rem, 2.3vw, 2rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.0625rem);
   --text-small: 0.875rem;
   --text-micro: 0.75rem;
 
@@ -91,7 +91,7 @@
 
   html {
     scroll-behavior: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   html.lenis,
@@ -113,8 +113,9 @@
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 16px;
+    font-weight: 300;
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -276,7 +277,8 @@
   .btn-premium {
     min-height: 44px;
     padding: 0.75rem 1.75rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
+    font-weight: 400;
     border-radius: 9999px;
     display: inline-flex;
     align-items: center;
@@ -284,20 +286,43 @@
     gap: 0.5rem;
     line-height: 1;
     white-space: nowrap;
+    transition: transform 0.4s var(--ease-expo-out), border-color 0.35s ease, box-shadow 0.4s var(--ease-expo-out), background 0.35s ease;
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #d2b166, #b78d38);
-    box-shadow: 0 8px 24px rgba(183, 141, 56, 0.28);
+    background: linear-gradient(135deg, #d7b76e, #bf943e);
+    border: 1px solid rgba(245, 240, 232, 0.25);
+    box-shadow: 0 6px 22px rgba(183, 141, 56, 0.22);
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(183, 141, 56, 0.38);
+    box-shadow: 0 12px 28px rgba(183, 141, 56, 0.32), 0 0 0 1px rgba(201, 168, 76, 0.38);
   }
 
   .btn-primary:active {
     transform: scale(0.97);
+  }
+
+  .velora-nav-link {
+    position: relative;
+  }
+
+  .velora-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-golden-warm), transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s var(--ease-expo-out);
+  }
+
+  .velora-nav-link:hover::after {
+    transform: scaleX(1);
   }
 }
 
@@ -507,23 +532,25 @@
 /* Hero Headline */
 .velora-hero-title {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  line-height: 1.04;
+  font-weight: 300;
+  letter-spacing: -0.028em;
+  line-height: 1.0;
 }
 
 /* Section Headings */
 .velora-section-title {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  line-height: 1.06;
 }
 
 /* Eyebrow Label */
 .velora-eyebrow {
   font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--color-golden-warm);
 }

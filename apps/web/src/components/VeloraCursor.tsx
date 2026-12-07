@@ -12,8 +12,8 @@ export default function VeloraCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const ringX = useSpring(mouseX, { stiffness: 180, damping: 24, mass: 0.5 });
-  const ringY = useSpring(mouseY, { stiffness: 180, damping: 24, mass: 0.5 });
+  const ringX = useSpring(mouseX, { stiffness: 150, damping: 22, mass: 0.45 });
+  const ringY = useSpring(mouseY, { stiffness: 150, damping: 22, mass: 0.45 });
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -97,7 +97,7 @@ export default function VeloraCursor() {
         style={{ x: mouseX, y: mouseY, translateX: '-50%', translateY: '-50%' }}
       >
         <motion.div
-          className="w-2 h-2 rounded-full bg-[#C9A84C] ring-1 ring-[#1A1A2E]/45 shadow-[0_0_8px_rgba(201,168,76,0.45)]"
+          className="w-1 h-1 rounded-full bg-[#C9A84C] shadow-[0_0_6px_rgba(201,168,76,0.45)]"
           animate={{ scale: isLabeled ? 0 : isInteractive ? 0.85 : 1 }}
           transition={{ duration: 0.16 }}
         />
@@ -106,25 +106,35 @@ export default function VeloraCursor() {
       <motion.div
         aria-hidden="true"
         data-velora-cursor="ring"
-        className="fixed top-0 left-0 z-[10002] pointer-events-none flex items-center justify-center"
+        className={`fixed top-0 left-0 z-[10002] pointer-events-none flex items-center justify-center ${
+          isLabeled ? "" : "mix-blend-difference"
+        }`}
         style={{ x: ringX, y: ringY, translateX: '-50%', translateY: '-50%' }}
       >
         <motion.div
-          className="w-8 h-8 rounded-full border-[1.5px] flex items-center justify-center shadow-[0_0_0_1px_rgba(245,240,232,0.45)]"
+          className="w-[24px] h-[24px] rounded-full border flex items-center justify-center"
           animate={{
-            scale: isLabeled ? 2 : isInteractive ? 1.4 : 1,
-            borderColor: isInteractive ? '#C9A84C' : 'rgba(26, 26, 46, 0.72)',
-            backgroundColor: isLabeled
-              ? 'rgba(245, 240, 232, 0.92)'
+            scale: isLabeled ? 1.85 : isInteractive ? 1.35 : 1,
+            borderColor: isLabeled
+              ? '#C9A84C'
               : isInteractive
-                ? 'rgba(201, 168, 76, 0.14)'
-                : 'rgba(245, 240, 232, 0.12)',
+                ? '#E6CA78'
+                : 'rgba(245, 240, 232, 0.68)',
+            backgroundColor: isLabeled
+              ? 'rgba(245, 240, 232, 0.78)'
+              : isInteractive
+                ? 'rgba(245, 240, 232, 0.10)'
+                : 'transparent',
           }}
-          transition={{ duration: 0.24, ease: [0.34, 1.56, 0.64, 1] }}
+          style={{
+            borderWidth: isLabeled ? '1px' : '0.85px',
+            backdropFilter: isLabeled ? 'blur(6px)' : 'none',
+          }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         >
           {isLabeled && (
             <motion.span
-              className="text-[8px] font-mono font-medium tracking-[0.14em] uppercase text-[#1A1A2E]"
+              className="text-[7.5px] font-mono font-normal tracking-[0.16em] uppercase text-[#1A1A2E]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.15 }}

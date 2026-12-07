@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { Movie } from "@/types/movie";
 import MovieCard from "@/components/ui/MovieCard";
-import AnimatedText from "@/components/ui/AnimatedText";
+import BlurMaskText from "@/components/motion/BlurMaskText";
+import HairlineRule from "@/components/motion/HairlineRule";
 
 interface GridSceneProps {
   movies: Movie[];
@@ -17,37 +16,31 @@ export default function GridScene({
   isLoading = false,
   hasError = false,
 }: GridSceneProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.05 });
   const skeletonCount = 8;
 
   return (
     <section
-      ref={sectionRef}
-      className="scene relative py-20 md:py-28"
+      className="scene relative scroll-mt-24 py-20 md:py-28"
       id="grid"
     >
       {/* Section heading */}
       <div className="relative z-10 px-6 md:px-12 lg:px-16 mb-10 md:mb-12 max-w-7xl mx-auto">
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6 }}
-          className="velora-eyebrow mb-3"
-        >
+        <span className="velora-eyebrow mb-3 block">
           More Films
-        </motion.span>
-        <AnimatedText
+        </span>
+        <BlurMaskText
           text="Continue Exploring"
-          className="velora-section-title font-display font-light text-ink"
+          as="h2"
+          highlightWord="Exploring"
+          highlightClassName="font-editorial italic font-normal text-[#8E6817]"
+          className="velora-section-title font-light text-ink"
           style={{ fontSize: "var(--text-headline)" }}
           splitBy="words"
-          as="h2"
         />
       </div>
 
       {/* Horizontal scroll */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <div className="velora-scroll-drift relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div
           className="scroll-container flex gap-5 md:gap-7 overflow-x-auto hide-scrollbar py-4 pr-8 snap-x snap-mandatory"
           style={{
@@ -59,15 +52,8 @@ export default function GridScene({
             Array.from({ length: skeletonCount }).map((_, i) => {
               const isLarger = i % 3 === 1;
               return (
-                <motion.div
+                <div
                   key={`skeleton-${i}`}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{
-                    duration: 0.8,
-                    delay: i * 0.06,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
                   className="snap-center flex-shrink-0"
                 >
                   <div
@@ -80,7 +66,7 @@ export default function GridScene({
                   >
                     <div className="absolute inset-0 shimmer" />
                   </div>
-                </motion.div>
+                </div>
               );
             })}
 
@@ -88,15 +74,8 @@ export default function GridScene({
             movies.map((movie, i) => {
               const isLarger = i % 3 === 1;
               return (
-                <motion.div
+                <div
                   key={movie.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{
-                    duration: 0.42,
-                    delay: Math.min(i * 0.03, 0.15),
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
                   className="snap-center flex-shrink-0"
                 >
                   <MovieCard
@@ -106,7 +85,7 @@ export default function GridScene({
                     showInfo={true}
                     preferBackdrop={false}
                   />
-                </motion.div>
+                </div>
               );
             })}
 
@@ -117,6 +96,8 @@ export default function GridScene({
           )}
         </div>
       </div>
+
+      <HairlineRule className="mt-16 md:mt-20" />
     </section>
   );
 }

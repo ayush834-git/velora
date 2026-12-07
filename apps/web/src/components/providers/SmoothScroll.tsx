@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import OrganicThreadOverlay from "@/components/motion/OrganicThreadOverlay";
+import ScrollRuler from "@/components/motion/ScrollRuler";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -16,16 +18,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const disableSmoothOnRoute = pathname === "/" || pathname.startsWith("/browse");
-
-    if (prefersReducedMotion || disableSmoothOnRoute) {
+    if (prefersReducedMotion) {
       ScrollTrigger.refresh();
       return;
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      anchors: true,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -67,5 +69,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
-  return <>{children}</>;
+  return (
+    <>
+      <OrganicThreadOverlay />
+      <ScrollRuler />
+      {children}
+    </>
+  );
 }
